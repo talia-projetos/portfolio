@@ -287,9 +287,49 @@
     .lead-p { font-size: 11px; color: var(--muted); line-height: 1.6; margin-bottom: .35rem; }
     .lead-meta { font-size: 10px; color: var(--rule); margin-bottom: .3rem; }
     .lead-links { display: flex; gap: .4rem; margin-top: auto; padding-top: .75rem; }
-    .proj-logos { display: flex; gap: .5rem; margin-top: auto; padding-top: .75rem; flex-wrap: wrap; align-items: center; }
-    .proj-logo-badge { display: inline-flex; align-items: center; background: #0C0C0C; border-radius: 5px; padding: 5px 8px; overflow: hidden; }
-    .proj-logo-badge img { height: 30px; width: auto; display: block; }
+
+    /* FLIP CARD */
+    .lead-row.flippable { padding: 0; perspective: 1000px; }
+    .lead-row.flippable:hover { transform: none; }
+    .flip-inner {
+      width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform .55s cubic-bezier(.4,0,.2,1);
+    }
+    .lead-row.flippable.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front {
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; padding: 1.25rem;
+    }
+    .flip-back {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      transform: rotateY(180deg);
+      background: #1A3328;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.25rem; padding: 1.5rem;
+    }
+    .flip-back-logos { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; width: 100%; }
+    .flip-back-item { display: flex; flex-direction: column; align-items: center; gap: .35rem; width: 100%; }
+    .flip-back-logo { max-width: 88%; max-height: 80px; width: auto; height: auto; display: block; }
+    .flip-back-sub { font-size: 9px; color: rgba(255,255,255,.35); letter-spacing: .06em; text-align: center; }
+    .flip-back-close {
+      position: absolute; top: .55rem; right: .55rem;
+      width: 22px; height: 22px; border: 1px solid rgba(255,255,255,.2);
+      background: none; color: rgba(255,255,255,.45); cursor: pointer;
+      font-size: 10px; display: flex; align-items: center; justify-content: center;
+      border-radius: 3px; transition: color .15s, border-color .15s;
+    }
+    .flip-back-close:hover { color: #fff; border-color: rgba(255,255,255,.55); }
+    .flip-btn {
+      background: none; border: 1px solid rgba(46,107,74,.35); cursor: pointer;
+      width: 26px; height: 26px; border-radius: 5px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--green); transition: background .15s; padding: 0;
+    }
+    .flip-btn:hover { background: rgba(46,107,74,.08); }
+    .flip-btn svg { width: 13px; height: 13px; }
 
     /* SLIDE 7 — FORMAÇÃO */
     .edu-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
@@ -705,13 +745,29 @@
       <div class="sec-label">Projetos &amp; Liderança</div>
       <div class="pl-layout">
 
-        <div class="lead-row">
-          <div class="lead-top"><span class="lead-tag">WEB</span><span class="lead-h">Desenvolvimento Web e Automações</span></div>
-          <div class="lead-p">Sistemas web com foco em design e funcionalidade: portfólios, sites comerciais e gerenciador de torneios de robótica na Bahia (hub, arena e deliberação integrados). Automações com Google Apps Script, Python e GIS para relatórios ambientais automáticos e fluxos de análise de dados.</div>
-          <div class="proj-tags"><span>JavaScript</span><span>Apps Script</span><span>Google Sheets</span><span>Python</span><span>GIS</span></div>
-          <div class="proj-logos">
-            <span class="proj-logo-badge" title="GIS Carrancas — sincronização campo-dashboard com geração de relatórios"><img src="img/logo-gis.svg" alt="GIS Carrancas"></span>
-            <span class="proj-logo-badge" title="Hub de torneios de robótica — gerenciamento e otimização de torneios internos"><img src="img/logo-hub.svg" alt="Hub Torneios de Robótica"></span>
+        <div class="lead-row flippable" id="web-card">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="lead-top"><span class="lead-tag">WEB</span><span class="lead-h">Desenvolvimento Web e Automações</span></div>
+              <div class="lead-p">Sistemas web com foco em design e funcionalidade: portfólios, sites comerciais e gerenciador de torneios de robótica na Bahia (hub, arena e deliberação integrados). Automações com Google Apps Script, Python e GIS para relatórios ambientais automáticos e fluxos de análise de dados.</div>
+              <div class="proj-tags"><span>JavaScript</span><span>Apps Script</span><span>Google Sheets</span><span>Python</span><span>GIS</span></div>
+              <div class="lead-links">
+                <button class="flip-btn" id="web-flip-btn" title="Ver projetos"><svg><use href="#ic-lupa"/></svg></button>
+              </div>
+            </div>
+            <div class="flip-back">
+              <button class="flip-back-close" id="web-flip-close" title="Voltar">✕</button>
+              <div class="flip-back-logos">
+                <div class="flip-back-item">
+                  <img class="flip-back-logo" src="img/logo-gis.svg" alt="GIS Carrancas">
+                  <span class="flip-back-sub">Campo · Dashboard · Relatórios GIS</span>
+                </div>
+                <div class="flip-back-item">
+                  <img class="flip-back-logo" src="img/logo-hub.svg" alt="Hub Torneios de Robótica">
+                  <span class="flip-back-sub">Hub · Arena · Deliberação</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -913,6 +969,13 @@
   });
 
   slides[0].classList.add('entering');
+
+  // Flip card WEB
+  var webCard  = document.getElementById('web-card');
+  var flipBtn  = document.getElementById('web-flip-btn');
+  var flipClose = document.getElementById('web-flip-close');
+  if (flipBtn)  flipBtn.addEventListener('click',  function(e) { e.stopPropagation(); webCard.classList.add('flipped'); });
+  if (flipClose) flipClose.addEventListener('click', function(e) { e.stopPropagation(); webCard.classList.remove('flipped'); });
 
 })();
 </script>
