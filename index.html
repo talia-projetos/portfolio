@@ -448,7 +448,9 @@
     @media(prefers-reduced-motion:reduce){.hub-frame{animation:none}.hub-frame:first-child{opacity:1}#hub-toggle{display:none}}
     @media(max-width:900px){.feature{overflow-y:auto;justify-content:flex-start}.feature-grid{grid-template-columns:1fr;gap:1rem}.feature-title{font-size:2.7rem}.feature .wrap{padding-top:65px;padding-bottom:65px}.map-sheet,.hub-mirror{max-width:520px}#ss>.slide[data-lbl="Experiência"],#ss>.slide[data-lbl="Projetos"],#ss>.slide[data-lbl="Formação"]{overflow-y:auto;justify-content:flex-start}}
     @media(max-height:740px) and (min-width:901px){.feature{overflow-y:auto;justify-content:flex-start}.feature .wrap{padding-top:56px;padding-bottom:50px}}
-  </style>
+  
+.gis-exhibit{min-width:0}.gis-eyebrow{display:flex;justify-content:space-between;color:var(--green);font-size:9px;letter-spacing:.15em;font-weight:600;margin-bottom:.75rem}.gis-image{display:block;position:relative;width:100%;border:1px solid var(--rule);background:white;padding:.55rem;cursor:zoom-in;box-shadow:0 14px 35px #182d2110}.gis-image img{display:block;width:100%;aspect-ratio:1.414;object-fit:contain;background:white}.gis-image span{position:absolute;bottom:1rem;right:1rem;font:600 10px Inter,sans-serif;padding:.5rem .7rem;color:#fff;background:#264c39e8}.gis-footer{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin:1rem 0 .7rem}.gis-footer strong{font:700 24px 'Cormorant Garamond',Georgia,serif}.gis-footer p{font-size:10px;color:var(--muted)}.gis-arrows{display:flex;gap:.35rem}.gis-arrows button,.gis-tab{background:transparent;border:1px solid var(--rule);color:var(--green);cursor:pointer;padding:.5rem .7rem;font:600 10px Inter,sans-serif}.gis-arrows button:hover,.gis-tab.selected{background:var(--green);color:white;border-color:var(--green)}.gis-tabs{display:flex;gap:.4rem;flex-wrap:wrap}.gis-lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#13251eee;color:#fff;padding:1.25rem;z-index:999}.gis-lightbox::backdrop{background:#13251e}.gis-lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:1rem}.gis-lightbox header{display:flex;justify-content:space-between;align-items:center;font-size:12px}.gis-lightbox img{width:100%;height:100%;object-fit:contain;min-height:0;background:#162a22}.gis-lightbox button{border:1px solid #ffffff80;background:none;color:white;padding:.6rem 1rem;cursor:pointer}.gis-lightbox:not([open]){display:none}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -545,7 +547,7 @@
 
   <section class="slide feature" data-lbl="GIS" id="gis"><div class="wrap"><div class="sec-label">Geospatial intelligence / GIS</div><div class="feature-grid">
   <div><h2 class="feature-title">O território<br>como <em>evidência.</em></h2><p class="feature-intro">Integração de dados espaciais, imagens de satélite e informações de campo para investigar transformações da paisagem.</p><div class="feature-case"><strong>Monitoramento multitemporal</strong><p>Alertas de supressão vegetal, imagens Sentinel-2 e uso e cobertura da terra.</p></div><div class="feature-case"><strong>Diagnóstico territorial</strong><p>Sobreposição de limites de imóveis, APP, Reserva Legal e informações ambientais.</p></div><div class="feature-case"><strong>Recursos hídricos e indicadores</strong><p>Análise territorial de irrigação, captações e dados de qualidade da água.</p></div><div class="feature-case"><strong>Cartografia e dados de campo</strong><p>Mapas temáticos, sistematização geográfica e apoio a relatórios técnicos.</p></div></div>
-  <figure class="map-sheet"><div class="map-head">Estudo visual · análise de sobreposição</div><svg viewBox="0 0 450 290" role="img" aria-label="Mapa esquemático de vegetação, rio e limite de imóvel"><rect width="450" height="290" fill="#e9e6d8"/><g stroke="#fff" opacity=".75"><path d="M0 58H450M0 116H450M0 174H450M0 232H450M90 0V290M180 0V290M270 0V290M360 0V290"/></g><path d="M0 0H245L220 70 135 99 96 168 0 152Z M290 290L262 237 316 174 450 195V290Z" fill="#7c9d78"/><path d="M50 -12Q155 76 161 122T270 191Q340 220 367 304" fill="none" stroke="#a2c8c9" stroke-width="29"/><path d="M50 -12Q155 76 161 122T270 191Q340 220 367 304" fill="none" stroke="#5589a0" stroke-width="5"/><path d="M242 42L367 58 390 133 316 164 219 118Z" fill="#d5a16d"/><path d="M78 45L340 20 414 162 320 258 108 217Z" fill="none" stroke="#264c39" stroke-width="2.5" stroke-dasharray="7 4"/><g fill="#264c39" font-size="11" font-family="sans-serif"><text x="415" y="23">N</text><path d="M419 28L413 46 425 46Z"/><text x="10" y="280">Esquema sem escala</text></g></svg><figcaption class="feature-caption">Verde: vegetação · azul: curso d’água · ocre: intervenção · tracejado: limite. Ilustração conceitual, sem dados de imóveis reais.</figcaption></figure></div></div></section>
+  <div class="gis-exhibit"><div class="gis-eyebrow"><span>PORTFÓLIO CARTOGRÁFICO</span><span id="gis-count">01 / 02</span></div><button class="gis-image" type="button" id="gis-expand" aria-label="Ampliar mapa"><img id="gis-map" src="img/gis/jacobina.jpg" alt="Mapa das Serras da Jacobina"><span>↗ Ampliar</span></button><div class="gis-footer"><div><strong id="gis-name">Serras da Jacobina</strong><p id="gis-method">Sobreposição espacial · geomorfologia · bacia do Salitre</p></div><div class="gis-arrows"><button id="gis-prev" type="button" aria-label="Mapa anterior">←</button><button id="gis-next" type="button" aria-label="Próximo mapa">→</button></div></div><div class="gis-tabs"><button class="gis-tab selected" data-map="0" type="button">01 &nbsp; Jacobina</button><button class="gis-tab" data-map="1" type="button">02 &nbsp; Salitre</button></div></div></div></div></section>
   <!-- 2 · IMPACTO -->
   <div class="slide dk" data-lbl="Impacto">
     <div class="ghost" aria-hidden="true">04</div>
@@ -903,6 +905,7 @@
 </div>
 
 
+<dialog class="gis-lightbox" id="gis-lightbox"><header><span id="gis-lightbox-title">Cartografia</span><button id="gis-close" type="button">Fechar ✕</button></header><img id="gis-large" alt=""></dialog>
 <script>
 (function () {
   var ss     = document.getElementById('ss');
@@ -964,8 +967,13 @@
 
   document.getElementById('gis-jump').addEventListener('click',function(){go(Array.prototype.indexOf.call(slides,document.getElementById('gis')));});
   var ht=document.getElementById('hub-toggle');ht.addEventListener('click',function(){var p=document.getElementById('hub-demo').classList.toggle('hub-paused');ht.textContent=p?'Reproduzir animação':'Pausar animação';});
+  var gisData=[{name:'Serras da Jacobina',method:'Sobreposição espacial · geomorfologia · bacia do Salitre',src:'img/gis/jacobina.jpg'},{name:'Territórios de Identidade do Salitre',method:'Planejamento territorial · interseção de bacias hidrográficas',src:null}];
+  var gi=0, mapImg=document.getElementById('gis-map'), gal=document.getElementById('gis-lightbox'), token=0;
+  async function showMap(n){gi=(n+gisData.length)%gisData.length;var d=gisData[gi], t=++token;document.getElementById('gis-name').textContent=d.name;document.getElementById('gis-method').textContent=d.method;document.getElementById('gis-count').textContent=pad(gi+1)+' / '+pad(gisData.length);document.querySelectorAll('.gis-tab').forEach(function(x,i){x.classList.toggle('selected',i===gi)});if(!d.src){try{var chunks=await Promise.all(Array.from({length:7},function(_,i){return fetch('img/gis/salitre-'+i+'.b64').then(function(r){if(!r.ok)throw Error('mapa');return r.text()})}));var bytes=Uint8Array.from(atob(chunks.join('')),function(c){return c.charCodeAt(0)});d.src=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));}catch(e){if(t===token)document.getElementById('gis-method').textContent='Não foi possível carregar o mapa. Tente novamente.';return;}}if(t!==token)return;mapImg.src=d.src;mapImg.alt=d.name;}
+  document.getElementById('gis-prev').addEventListener('click',function(){showMap(gi-1)});document.getElementById('gis-next').addEventListener('click',function(){showMap(gi+1)});document.querySelectorAll('.gis-tab').forEach(function(el){el.addEventListener('click',function(){showMap(+el.dataset.map)})});document.getElementById('gis-expand').addEventListener('click',function(){if(!gisData[gi].src)return;document.getElementById('gis-large').src=gisData[gi].src;document.getElementById('gis-large').alt=gisData[gi].name;document.getElementById('gis-lightbox-title').textContent=gisData[gi].name;gal.showModal()});document.getElementById('gis-close').addEventListener('click',function(){gal.close()});
   var lastW = 0;
   window.addEventListener('wheel', function (e) {
+    if(gal.open)return;
     var sl=slides[cur];if(sl.scrollHeight>sl.clientHeight+5 && ((e.deltaY>0 && sl.scrollTop+sl.clientHeight<sl.scrollHeight-3)||(e.deltaY<0 && sl.scrollTop>3))) return;
     var t = Date.now();
     if (t - lastW < 900 || Math.abs(e.deltaY) < 15) return;
@@ -973,6 +981,7 @@
   }, { passive: true });
 
   window.addEventListener('keydown', function (e) {
+    if(gal.open)return;
     if(e.target && /BUTTON|A|INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key) >= 0) { e.preventDefault(); go(cur + 1); }
     if (['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); go(cur - 1); }
@@ -984,10 +993,12 @@
 
   var ty0 = 0, sy0 = 0;
   window.addEventListener('touchstart', function (e) {
+    if(gal.open)return;
     ty0 = e.touches[0].clientY;
     sy0 = slides[cur] ? slides[cur].scrollTop : 0;
   }, { passive: true });
   window.addEventListener('touchend', function (e) {
+    if(gal.open)return;
     var sy1 = slides[cur] ? slides[cur].scrollTop : 0;
     if (Math.abs(sy1 - sy0) > 8) return; /* foi scroll interno */
     var dy = ty0 - e.changedTouches[0].clientY;
