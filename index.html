@@ -405,15 +405,15 @@
       #dots { display: none; }
       #btmbar { padding: 0 1.4rem; height: 44px; }
       /* Slides com muito conteúdo rolam internamente */
-      #ss > .slide:nth-child(4),
-      #ss > .slide:nth-child(7),
-      #ss > .slide:nth-child(8) {
+      #ss > .slide[data-lbl="Experiência"],
+      #ss > .slide[data-lbl="Projetos"],
+      #ss > .slide[data-lbl="Formação"] {
         overflow-y: auto; -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
-      #ss > .slide:nth-child(4)::-webkit-scrollbar,
-      #ss > .slide:nth-child(7)::-webkit-scrollbar,
-      #ss > .slide:nth-child(8)::-webkit-scrollbar { display: none; }
+      #ss > .slide[data-lbl="Experiência"]::-webkit-scrollbar,
+      #ss > .slide[data-lbl="Projetos"]::-webkit-scrollbar,
+      #ss > .slide[data-lbl="Formação"]::-webkit-scrollbar { display: none; }
       /* Grids */
       .hero-layout, .sobre-grid, .tools-layout, .sankofa-layout,
       .edu-layout { grid-template-columns: 1fr; gap: 1.25rem; }
@@ -441,6 +441,13 @@
       .nums-grid { grid-template-columns: 1fr; }
     }
 
+    .hero-cta{flex-wrap:wrap;gap:.8rem}.feature-btn{border:1px solid var(--green);background:none;color:var(--green);font:600 11px Inter,sans-serif;padding:.6rem 1rem;cursor:pointer}
+    .feature .wrap{max-width:1100px}.feature .sec-label{margin-bottom:1rem}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}.feature-title{font:700 clamp(2.4rem,4.6vw,4.5rem)/.98 'Cormorant Garamond',Georgia,serif;margin-bottom:1rem}.feature-title em{color:var(--green)}.feature-intro{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1rem}.feature-case{border-top:1px solid var(--rule);padding:.55rem 0;font-size:12px}.feature-case p{font-size:11px;color:var(--muted)}.feature-caption{font-size:10px;color:var(--muted);margin-top:.6rem}
+    .map-sheet{background:#fff;border:1px solid var(--rule);padding:1rem}.map-sheet svg{display:block;width:100%;height:auto}.map-head{font-size:10px;letter-spacing:.1em;color:var(--green);margin-bottom:.7rem;text-transform:uppercase}
+    .hub-mirror{border:1px solid #d7e3ed;background:#eef4f9;border-radius:9px;overflow:hidden;box-shadow:0 14px 40px #12203318}.hub-chrome{background:white;border-bottom:1px solid #d7e3ed;padding:.65rem .85rem;font-size:10px;color:#718196}.hub-stage{position:relative;aspect-ratio:1.6;overflow:hidden}.hub-frame{position:absolute;inset:0;display:grid;grid-template-columns:27% 1fr;background:#eef4f9;color:#122033;opacity:0;animation:hub-cycle 12s infinite}.hub-frame:nth-child(2){animation-delay:4s}.hub-frame:nth-child(3){animation-delay:8s}.hub-side{background:#075ca8;color:white;padding:1rem .6rem;display:flex;flex-direction:column;gap:.6rem;font-size:10px}.hub-side strong{font-size:14px;line-height:1.2}.hub-main{padding:.8rem;min-width:0}.hub-main h3{font-size:clamp(13px,1.8vw,20px);margin-bottom:.5rem}.hub-box{background:white;border:1px solid #dde7f0;border-radius:6px;padding:.55rem;margin:.45rem 0;font-size:10px}.hub-bar{display:block;height:5px;background:#2f80c8;margin-top:.3rem;border-radius:4px}.hub-clock{font:600 clamp(22px,4vw,40px) Inter,sans-serif;text-align:center;color:#075ca8}.hub-paused .hub-frame{animation-play-state:paused}@keyframes hub-cycle{0%,30%{opacity:1}34%,100%{opacity:0}}
+    @media(prefers-reduced-motion:reduce){.hub-frame{animation:none}.hub-frame:first-child{opacity:1}#hub-toggle{display:none}}
+    @media(max-width:900px){.feature{overflow-y:auto;justify-content:flex-start}.feature-grid{grid-template-columns:1fr;gap:1rem}.feature-title{font-size:2.7rem}.feature .wrap{padding-top:65px;padding-bottom:65px}.map-sheet,.hub-mirror{max-width:520px}#ss>.slide[data-lbl="Experiência"],#ss>.slide[data-lbl="Projetos"],#ss>.slide[data-lbl="Formação"]{overflow-y:auto;justify-content:flex-start}}
+    @media(max-height:740px) and (min-width:901px){.feature{overflow-y:auto;justify-content:flex-start}.feature .wrap{padding-top:56px;padding-bottom:50px}}
   </style>
 </head>
 <body>
@@ -468,11 +475,13 @@
   <div class="dot" data-i="6"></div>
   <div class="dot" data-i="7"></div>
   <div class="dot" data-i="8"></div>
+  <div class="dot" data-i="9"></div>
+  <div class="dot" data-i="10"></div>
 </nav>
 
 <footer id="btmbar">
   <div class="btm-left">
-    <span class="btm-num" id="bcnt">01 / 09</span>
+    <span class="btm-num" id="bcnt">01 / 11</span>
     <span class="btm-lbl" id="blbl">Intro</span>
   </div>
   <div class="arrows">
@@ -489,14 +498,14 @@
     <div class="wrap">
       <div class="hero-layout">
         <div>
-          <div class="hero-kicker">Bióloga · Analista Ambiental · Geoprocessamento</div>
+          <div class="hero-kicker">Bióloga · GIS &amp; Geoprocessamento · Análise Ambiental</div>
           <h1>Talia<br><em>Oliveira</em></h1>
           <div class="hero-meta">
             Salvador / BA · Foz do Iguaçu / PR
           </div>
           <div class="hero-cta">
             <a href="mailto:taliaoliveir4@outlook.com" class="hero-btn solid">taliaoliveir4@outlook.com</a>
-            <a href="https://www.linkedin.com/in/talia-oliveira" target="_blank" rel="noopener" class="hero-btn">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/talia-oliveira" target="_blank" rel="noopener" class="hero-btn">LinkedIn</a><button class="feature-btn" id="gis-jump" type="button">Explorar GIS ↘</button>
           </div>
         </div>
         <div class="hero-accent"></div>
@@ -512,7 +521,7 @@
       <div class="sobre-grid">
         <div class="sobre-text">
           <p>Sou soteropolitana, bacharel em Ciências Biológicas. Minha trajetória começou na Escola SESI, onde surgiu o interesse por ciência e tecnologia, interesse que se transformou em carreira, voluntariado e projetos que atravessam diversas áreas.</p>
-          <p>Hoje atuo como consultora técnica ambiental no Programa FPI/BA e como servidora voluntária no MPBA/NUSF. Geoprocessamento, dados, campo e tecnologia caminham juntos no meu dia a dia.</p>
+          <p>Hoje atuo como consultora técnica ambiental no Programa FPI/BA e como servidora voluntária no MPBA/NUSF. Integro geoprocessamento, sensoriamento remoto, dados ambientais e informações de campo para compreender dinâmicas territoriais e subsidiar análises técnicas.</p>
         </div>
         <div class="sobre-aside">
           <div class="aside-h">Valores</div>
@@ -534,9 +543,12 @@
     </div>
   </div>
 
+  <section class="slide feature" data-lbl="GIS" id="gis"><div class="wrap"><div class="sec-label">Geospatial intelligence / GIS</div><div class="feature-grid">
+  <div><h2 class="feature-title">O território<br>como <em>evidência.</em></h2><p class="feature-intro">Integração de dados espaciais, imagens de satélite e informações de campo para investigar transformações da paisagem.</p><div class="feature-case"><strong>Monitoramento multitemporal</strong><p>Alertas de supressão vegetal, imagens Sentinel-2 e uso e cobertura da terra.</p></div><div class="feature-case"><strong>Diagnóstico territorial</strong><p>Sobreposição de limites de imóveis, APP, Reserva Legal e informações ambientais.</p></div><div class="feature-case"><strong>Recursos hídricos e indicadores</strong><p>Análise territorial de irrigação, captações e dados de qualidade da água.</p></div><div class="feature-case"><strong>Cartografia e dados de campo</strong><p>Mapas temáticos, sistematização geográfica e apoio a relatórios técnicos.</p></div></div>
+  <figure class="map-sheet"><div class="map-head">Estudo visual · análise de sobreposição</div><svg viewBox="0 0 450 290" role="img" aria-label="Mapa esquemático de vegetação, rio e limite de imóvel"><rect width="450" height="290" fill="#e9e6d8"/><g stroke="#fff" opacity=".75"><path d="M0 58H450M0 116H450M0 174H450M0 232H450M90 0V290M180 0V290M270 0V290M360 0V290"/></g><path d="M0 0H245L220 70 135 99 96 168 0 152Z M290 290L262 237 316 174 450 195V290Z" fill="#7c9d78"/><path d="M50 -12Q155 76 161 122T270 191Q340 220 367 304" fill="none" stroke="#a2c8c9" stroke-width="29"/><path d="M50 -12Q155 76 161 122T270 191Q340 220 367 304" fill="none" stroke="#5589a0" stroke-width="5"/><path d="M242 42L367 58 390 133 316 164 219 118Z" fill="#d5a16d"/><path d="M78 45L340 20 414 162 320 258 108 217Z" fill="none" stroke="#264c39" stroke-width="2.5" stroke-dasharray="7 4"/><g fill="#264c39" font-size="11" font-family="sans-serif"><text x="415" y="23">N</text><path d="M419 28L413 46 425 46Z"/><text x="10" y="280">Esquema sem escala</text></g></svg><figcaption class="feature-caption">Verde: vegetação · azul: curso d’água · ocre: intervenção · tracejado: limite. Ilustração conceitual, sem dados de imóveis reais.</figcaption></figure></div></div></section>
   <!-- 2 · IMPACTO -->
   <div class="slide dk" data-lbl="Impacto">
-    <div class="ghost" aria-hidden="true">03</div>
+    <div class="ghost" aria-hidden="true">04</div>
     <div class="wrap">
       <div class="nums-layout">
 
@@ -591,7 +603,7 @@
 
   <!-- 3 · EXPERIÊNCIA -->
   <div class="slide" data-lbl="Experiência">
-    <div class="ghost" aria-hidden="true">04</div>
+    <div class="ghost" aria-hidden="true">05</div>
     <div class="wrap">
       <div class="sec-label">Experiência</div>
       <div class="exp-list">
@@ -673,14 +685,14 @@
 
   <!-- 4 · FERRAMENTAS -->
   <div class="slide w" data-lbl="Ferramentas">
-    <div class="ghost" aria-hidden="true">05</div>
+    <div class="ghost" aria-hidden="true">06</div>
     <div class="wrap">
       <div class="sec-label">Ferramentas &amp; Competências</div>
       <div class="tools-layout">
         <div>
           <div class="tool-group">
             <div class="tool-h">Geotecnologias</div>
-            <div class="tool-list">QGIS · ArcGIS<br>Google Earth Engine · Google Earth Pro</div>
+            <div class="tool-list">QGIS · ArcGIS<br>Google Earth Engine · Google Earth Pro<br>Sentinel-2 · MapBiomas</div>
           </div>
           <div class="tool-group">
             <div class="tool-h">Dados &amp; Programação</div>
@@ -714,7 +726,7 @@
 
   <!-- 5 · SANKOFA EGBÉ -->
   <div class="slide dg" data-lbl="Sankofa Egbé">
-    <div class="ghost" aria-hidden="true">06</div>
+    <div class="ghost" aria-hidden="true">07</div>
     <div class="wrap">
       <div class="sankofa-layout">
         <div>
@@ -740,7 +752,7 @@
 
   <!-- 6 · PROJETOS + LIDERANÇA -->
   <div class="slide" data-lbl="Projetos">
-    <div class="ghost" aria-hidden="true">07</div>
+    <div class="ghost" aria-hidden="true">08</div>
     <div class="wrap">
       <div class="sec-label">Projetos &amp; Liderança</div>
       <div class="pl-layout">
@@ -817,9 +829,15 @@
     </div>
   </div>
 
+  <section class="slide w feature" data-lbl="HUB Circuito" id="hub-circuito"><div class="wrap"><div class="sec-label">Projeto digital / tecnologia educacional</div><div class="feature-grid">
+  <div><h2 class="feature-title">HUB <em>Circuito.</em></h2><p class="feature-intro">Plataforma web de gestão de torneios internos de robótica, integrando os fluxos de coordenação, juízes e equipes.</p><div class="feature-case"><strong>Avaliação</strong><p>Rubricas e registro de pontuações por categoria.</p></div><div class="feature-case"><strong>Arena</strong><p>Cronômetro de rounds e classificação.</p></div><div class="feature-case"><strong>Deliberação</strong><p>Consolidação dos resultados e apoio à decisão dos juízes.</p></div><p class="feature-caption">HTML · CSS · JavaScript · Google Apps Script · Google Sheets</p></div>
+  <div><div class="hub-mirror" id="hub-demo"><div class="hub-chrome">● ● ● &nbsp; HUB Circuito / demonstração</div><div class="hub-stage">
+  <div class="hub-frame"><aside class="hub-side"><strong>HUB<br>Circuito</strong><span>Avaliação</span><span>Arena</span><span>Deliberação</span></aside><div class="hub-main"><h3>Rubricas</h3><div class="hub-box">Projeto de inovação<span class="hub-bar" style="width:75%"></span></div><div class="hub-box">Design do robô<span class="hub-bar" style="width:60%"></span></div><div class="hub-box">Core Values<span class="hub-bar" style="width:85%"></span></div></div></div>
+  <div class="hub-frame"><aside class="hub-side"><strong>HUB<br>Circuito</strong><span>Avaliação</span><span>Arena</span><span>Deliberação</span></aside><div class="hub-main"><h3>Arena</h3><div class="hub-box"><div class="hub-clock">02:30</div>Round de demonstração</div><div class="hub-box">Classificação por round</div></div></div>
+  <div class="hub-frame"><aside class="hub-side"><strong>HUB<br>Circuito</strong><span>Avaliação</span><span>Arena</span><span>Deliberação</span></aside><div class="hub-main"><h3>Deliberação</h3><div class="hub-box">Equipe A<span class="hub-bar" style="width:83%"></span></div><div class="hub-box">Equipe B<span class="hub-bar" style="width:70%"></span></div><div class="hub-box">Equipe C<span class="hub-bar" style="width:57%"></span></div></div></div></div></div><p class="feature-caption">Demonstração animada conceitual dos fluxos; dados fictícios, não capturas do sistema.</p><button class="feature-btn" id="hub-toggle" type="button" style="margin-top:.6rem">Pausar animação</button></div></div></div></section>
   <!-- 7 · FORMAÇÃO -->
   <div class="slide w" data-lbl="Formação">
-    <div class="ghost" aria-hidden="true">08</div>
+    <div class="ghost" aria-hidden="true">10</div>
     <div class="wrap">
       <div class="sec-label">Formação</div>
       <div class="edu-layout">
@@ -864,7 +882,7 @@
 
   <!-- 8 · CONTATO -->
   <div class="slide dg" data-lbl="Contato">
-<div class="ghost" aria-hidden="true">09</div>
+    <div class="ghost" aria-hidden="true">11</div>
     <div class="wrap">
       <div class="ct-layout">
         <div>
@@ -939,19 +957,23 @@
     sl.classList.remove('entering');
     void sl.offsetWidth;
     sl.classList.add('entering');
-    if (cur === 2) animateNumbers(sl);
+    if (sl.dataset.lbl === 'Impacto') animateNumbers(sl);
 
     setTimeout(function () { busy = false; }, 900);
   }
 
+  document.getElementById('gis-jump').addEventListener('click',function(){go(Array.prototype.indexOf.call(slides,document.getElementById('gis')));});
+  var ht=document.getElementById('hub-toggle');ht.addEventListener('click',function(){var p=document.getElementById('hub-demo').classList.toggle('hub-paused');ht.textContent=p?'Reproduzir animação':'Pausar animação';});
   var lastW = 0;
   window.addEventListener('wheel', function (e) {
+    var sl=slides[cur];if(sl.scrollHeight>sl.clientHeight+5 && ((e.deltaY>0 && sl.scrollTop+sl.clientHeight<sl.scrollHeight-3)||(e.deltaY<0 && sl.scrollTop>3))) return;
     var t = Date.now();
     if (t - lastW < 900 || Math.abs(e.deltaY) < 15) return;
     lastW = t; go(cur + (e.deltaY > 0 ? 1 : -1));
   }, { passive: true });
 
   window.addEventListener('keydown', function (e) {
+    if(e.target && /BUTTON|A|INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key) >= 0) { e.preventDefault(); go(cur + 1); }
     if (['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); go(cur - 1); }
   });
