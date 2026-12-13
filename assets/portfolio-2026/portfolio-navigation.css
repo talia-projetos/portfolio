@@ -26,3 +26,6 @@ body.archive .archive-dock{position:static;background:none;margin: auto auto 0;w
 @media(max-width:820px){.portfolio-dock,body.archive .archive-dock{width:calc(100% - 32px)}.portfolio-dock .portfolio-tabs,body.archive .archive-dock .portfolio-tabs{width:100%}.portfolio-dock .portfolio-tabs a{height:44px;font-size:11px;padding:7px 3px}.portfolio-page .portfolio-header{width:calc(100% - 32px);padding:15px 0}.portfolio-header .archive-context{display:none}.portfolio-dock .portfolio-footer-line{padding:0 12px}}
 @media(max-width:380px){.portfolio-dock .portfolio-tabs a{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.portfolio-dock .portfolio-tabs a:before{transition:none}}
+
+/* Editorial prose alignment: keep headings, labels and institutional metadata unchanged. */
+body.portfolio-page main p:not(.org):not(.role):not(.lead):not(.eyebrow):not(.kicker):not(.loc):not(.note):not(.demo-feedback):not(.demo-note),body.archive main p:not(.subline){text-align:justify;text-align-last:left;hyphens:auto;overflow-wrap:break-word}
