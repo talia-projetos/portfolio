@@ -1,0 +1,20 @@
+/* Shared navigation — archive folder tabs */
+:root{--archive-tabs-paper:#f3efe7;--archive-tabs-inactive:#cddbd3;--archive-tabs-ink:#173a3f;--archive-tabs-accent:#d4a62a}
+body.portfolio-page{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));min-height:100svh}
+.portfolio-dock{position:fixed;bottom:0;left:0;right:0;z-index:100;isolation:isolate;background:linear-gradient(to top,var(--archive-tabs-paper) 0 9px,transparent 9px);width:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+.portfolio-dock .portfolio-tabs{display:flex;align-items:flex-end;gap:0;width:min(1200px,calc(100% - 64px));margin:0 auto;padding:0 0 9px;max-width:none}
+.portfolio-dock .portfolio-tabs a{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;max-width:none;height:52px;padding:8px 10px 7px;border:0;background:none;clip-path:none;color:var(--archive-tabs-ink);font:700 13px/1.15 Arial,Helvetica,sans-serif;text-align:center;text-decoration:none;outline-offset:-9px}
+.portfolio-dock .portfolio-tabs a:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--archive-tabs-inactive);clip-path:polygon(0 100%,0 87%,2% 78%,4% 24%,6% 8%,9% 0,91% 0,94% 8%,96% 24%,98% 78%,100% 87%,100% 100%);transition:background .2s}
+.portfolio-dock .portfolio-tabs a.active:before,.portfolio-dock .portfolio-tabs a[aria-current=page]:before,.portfolio-dock .portfolio-tabs a:hover:before{background:var(--archive-tabs-paper)}
+.portfolio-dock .portfolio-tabs a.active:after,.portfolio-dock .portfolio-tabs a[aria-current=page]:after{content:"";position:absolute;bottom:4px;left:calc(50% - 9px);width:18px;height:2px;background:var(--archive-tabs-accent)}
+.portfolio-dock .portfolio-tabs a:focus-visible{outline:2px dashed #427877}
+.portfolio-dock .portfolio-footer-line{height:27px;display:flex;justify-content:space-between;align-items:center;background:var(--archive-tabs-paper);color:#4a6a67;font:10px Arial,Helvetica,sans-serif;padding:0 max(20px,calc((100vw - 1200px)/2))}
+.portfolio-page .portfolio-header{position:relative;top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:21px 0;margin:0 auto;width:min(1160px,calc(100% - 48px));border-bottom:1px solid #a4bcb444;z-index:2;background:transparent;color:inherit}
+.portfolio-header .brand{font:800 24px/1.5 Arial,Helvetica,sans-serif!important;letter-spacing:-.075em!important;text-transform:none!important;color:inherit}
+.portfolio-header .brand-dot{color:#d4a62a!important}.portfolio-header .archive-context{font:10px/1.4 monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.76}
+.portfolio-back{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:7px 11px;border:1px solid currentColor;border-radius:3px;color:inherit;text-decoration:none;font:600 11px/1.4 Arial,Helvetica,sans-serif;opacity:.88}
+.portfolio-back:hover{opacity:1;background:#a3bba51c}.portfolio-back:focus-visible{outline:2px solid #d4a62a;outline-offset:3px}
+body.archive .archive-dock{position:static;background:linear-gradient(to top,var(--archive-tabs-paper) 0 9px,transparent 9px);margin-top:auto}body.archive .archive-dock .portfolio-tabs{width:min(1200px,calc(100% - 64px))}
+@media(max-width:820px){.portfolio-dock .portfolio-tabs,body.archive .archive-dock .portfolio-tabs{width:100%}.portfolio-dock .portfolio-tabs a{height:48px;font-size:11px;padding:8px 3px 7px}.portfolio-page .portfolio-header{width:calc(100% - 32px);padding:15px 0}.portfolio-header .archive-context{display:none}.portfolio-dock .portfolio-footer-line{padding:0 16px}}
+@media(max-width:380px){.portfolio-dock .portfolio-tabs a{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.portfolio-dock .portfolio-tabs a:before{transition:none}}
