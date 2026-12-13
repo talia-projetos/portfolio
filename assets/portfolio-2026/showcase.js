@@ -21,22 +21,27 @@
     input.onchange = () => $(input.getAttribute('aria-controls')).style.display = input.checked ? '' : 'none';
     input.onchange();
   }
-  const reel = $('hub-reel'), frame = $('hub-frame'), toggle = $('hub-toggle');
-  function pauseMedia() {
-    frame.getContext('2d').drawImage(reel, 0, 0);
-    frame.hidden = false;
-    reel.hidden = true;
-    toggle.textContent = 'Reproduzir demonstração';
+  const reel = $('hub-reel'), toggle = $('hub-toggle');
+  const labels = ['Avaliação de projetos', 'Cronômetro de arena', 'Consolidação de resultados'];
+  const frames = labels.map((_, i) => {
+    const frame = new Image();
+    frame.src = 'assets/portfolio-2026/hub-quadro-' + i + '.webp';
+    return frame;
+  });
+  let index = 0, timer;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function sync() {
+    clearInterval(timer);
+    toggle.textContent = playing ? 'Pausar demonstração' : 'Reproduzir demonstração';
+    if (!playing || document.hidden || $('sample-hub').hidden) return;
+    timer = setInterval(() => {
+      index = (index + 1) % frames.length;
+      reel.src = frames[index].src;
+      reel.alt = labels[index] + ' no HUB Circuito';
+    }, 2600);
   }
-  function ready() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) pauseMedia();
-    toggle.onclick = () => {
-      if (!reel.hidden) return pauseMedia();
-      frame.hidden = true;
-      reel.hidden = false;
-      toggle.textContent = 'Pausar demonstração';
-    };
-  }
-  if (reel.complete && reel.naturalWidth) ready();
-  else reel.addEventListener('load', ready, {once:true});
+  toggle.onclick = () => { playing = !playing; sync(); };
+  document.querySelector('.showcase').addEventListener('click', sync);
+  document.addEventListener('visibilitychange', sync);
+  sync();
 })();

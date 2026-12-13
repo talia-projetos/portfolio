@@ -51,7 +51,7 @@
 #hub-toggle{font-size:13px;color:#a7f3cf}
 #hub button:hover{text-decoration:underline;text-underline-offset:4px}
 #hub :focus-visible{outline:2px solid #a7f3cf;outline-offset:3px}
-#hub-frame,.layers svg,#hub-reel{width:100%;display:block;border-radius:4px}
+.layers svg,#hub-reel{width:100%;height:auto;display:block;border-radius:4px}
 .shift,.layers{padding:clamp(14px,2vw,24px);background:#192e40;border:1px solid #3d586a;border-radius:5px;font-size:14px;accent-color:#9ae4cb}
 .shift progress{display:block;width:100%;height:12px;margin:14px 0 6px}
 .shift label,.layers label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
@@ -74,7 +74,7 @@
 <label><input type="checkbox"> Registrar a produção</label>
 <output>1 de 3 atividades concluídas</output></div></div>
 <div class="demo" id="sample-hub"><div><h2>HUB Circuito.</h2><p>A experiência em torneios de robótica inspirou o HUB Circuito. O sistema reúne a avaliação dos projetos, o controle do tempo de arena e a consolidação dos resultados.</p></div>
-<div><img id="hub-reel" src="assets/portfolio-2026/media-13.gif" alt="Demonstração do HUB Circuito com avaliação, cronômetro e resultados"><canvas width="1000" height="580" id="hub-frame" role="img" aria-label="Quadro da demonstração do HUB Circuito" hidden></canvas><button type="button" id="hub-toggle">Pausar demonstração</button></div></div>
+<div><img id="hub-reel" width="1000" height="580" src="assets/portfolio-2026/hub-quadro-0.webp" alt="Avaliação de projetos no HUB Circuito"><button type="button" id="hub-toggle">Pausar demonstração</button></div></div>
 <div id="sample-gis" class="demo" hidden><div><h2>GIS Carrancas.</h2><p>Quais pontos de campo ficam próximos ao rio? Ative e desative as camadas para comparar a posição dos registros com o curso da água.</p></div>
 <div class="layers"><svg viewBox="0 0 400 178" role="img" aria-label="Mapa esquemático fictício de pontos de campo e drenagem">
 <defs><pattern id="grid-sample" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" stroke="#324431" fill="none" opacity=".22"/></pattern></defs>
