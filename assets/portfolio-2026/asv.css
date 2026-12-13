@@ -1,0 +1,447 @@
+#laboratorio .asv {
+  --sea: #102e30;
+  --mint: #aae3c8;
+  background: var(--sea);
+  color: #eff6ed;
+  border-radius: 6px;
+  overflow: hidden;
+  font:
+    14px/1.45 Arial,
+    sans-serif;
+}
+#laboratorio .asv p,
+#laboratorio .asv-foot p {
+  font:
+    14px/1.5 Arial,
+    sans-serif;
+  text-align: left;
+  color: inherit;
+  margin: 0;
+}
+.asv button,
+.asv input {
+  font: inherit;
+  cursor: pointer;
+}
+.asv button {
+  color: inherit;
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13px;
+  min-height: 39px;
+  padding: 6px 12px;
+}
+.asv button:hover {
+  background: #ffffff13;
+}
+.asv .walk,
+.asv .tools,
+.asv .legend,
+.asv .modes,
+.asv .slider-info,
+.asv dl div,
+.headline-stat,
+.asv-foot {
+  display: flex;
+  align-items: center;
+}
+.asv .walk {
+  padding: 21px 26px;
+  gap: 16px;
+  justify-content: space-between;
+}
+.walk strong {
+  font:
+    normal clamp(22px, 2vw, 30px)/1.2 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+#laboratorio .walk p {
+  color: #bdd2c9;
+  margin-top: 4px;
+}
+#laboratorio .walk #tour-play {
+  flex: none;
+  background: var(--mint);
+  color: var(--sea);
+  border-radius: 4px;
+  padding: 12px 18px;
+}
+#laboratorio .walk #tour-play:hover {
+  background: white;
+}
+.asv .pathway {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #234346;
+  gap: 1px;
+  border-top: 1px solid #47615d;
+}
+.asv .pathway button {
+  padding: 14px 6px;
+  background: #193a3c;
+  border-bottom: 3px solid transparent;
+}
+.asv .pathway small,
+.asv .overline,
+.asv-foot span,
+.asv #coords {
+  font: 11px/1.4 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.pathway small {
+  color: var(--mint);
+}
+.asv .pathway button:is(:hover, [aria-current]) {
+  background: #27534e;
+  border-color: #eaba66;
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  align-items: stretch;
+}
+.drawing {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.asv .modes {
+  background: #e0e8de;
+  color: #28423e;
+  padding: 6px 12px;
+  gap: 4px;
+}
+.asv .modes button,
+.asv .tools button {
+  border-radius: 4px;
+}
+.asv .modes button:is(:hover, [aria-pressed="true"]) {
+  background: #fff;
+  color: #153b35;
+}
+.viewport {
+  position: relative;
+  background: #2a4741;
+  aspect-ratio: 1000/680;
+  overflow: hidden;
+}
+#gis-map {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+#gis-map [data-feature] {
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  cursor: crosshair;
+}
+#gis-map [data-feature]:is(:hover, :focus-visible, .selected) {
+  stroke-width: 3;
+}
+#gis-map.pan-mode,
+#gis-map.pan-mode [data-feature] {
+  cursor: grab;
+  touch-action: none;
+}
+#gis-map.pan-mode:active {
+  cursor: grabbing;
+}
+.north,
+#scale {
+  position: absolute;
+  color: white;
+  pointer-events: none;
+  font: 600 12px Arial;
+  text-shadow: 0 1px 3px #102724;
+}
+.north {
+  right: 5%;
+  top: 5%;
+}
+.north:after {
+  content: "";
+  display: block;
+  background: #fff;
+  width: 14px;
+  height: 26px;
+  clip-path: polygon(50% 0, 100% 100%, 50% 72%, 0 100%);
+  margin: 3px -2px;
+}
+#scale {
+  bottom: 5%;
+  left: 5%;
+  width: 10%;
+  text-align: center;
+  border-bottom: 3px solid white;
+  padding-bottom: 3px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.asv .tools,
+.asv .legend {
+  padding: 8px 14px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.asv .tools button[aria-pressed="true"] {
+  background: #335754;
+}
+.asv .tools button svg,
+.asv .modes button svg {
+  width: 16px;
+  height: 16px;
+}
+.asv #coords {
+  margin-left: auto;
+  color: #bed2ca;
+}
+.asv .legend {
+  border-top: 1px solid #ffffff26;
+  gap: 6px 17px;
+  flex: 1;
+}
+.legend label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  min-height: 32px;
+}
+.asv input {
+  accent-color: #94ddbd;
+  margin: 0;
+}
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.legend label:has(:not(:checked)[type="checkbox"]) {
+  opacity: 0.65;
+}
+.reading {
+  background: #eaf0e8;
+  color: #133d35;
+  display: flex;
+  flex-direction: column;
+}
+.reading > div {
+  padding: clamp(16px, 1.6vw, 26px);
+  border-bottom: 1px solid #c1d2c8;
+}
+.headline-stat,
+.slider-info,
+.asv dl div {
+  justify-content: space-between;
+  gap: 6px;
+}
+.headline-stat {
+  margin: 10px 0;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: #99442d;
+}
+.headline-stat strong {
+  font:
+    normal clamp(32px, 3vw, 48px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.headline-stat span {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.balance {
+  height: 7px;
+  background: #529d82;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.balance i {
+  display: block;
+  height: 100%;
+  background: #d06445;
+}
+.asv dl {
+  margin: 14px 0 0;
+}
+.asv dl div {
+  padding: 6px 0;
+}
+.asv dd {
+  margin: 0;
+  font-weight: 600;
+}
+.scenario label,
+.inspection strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+#laboratorio .reading p {
+  font-size: 13px;
+  color: #425e54;
+  margin-top: 6px;
+}
+#boundary {
+  width: 100%;
+  display: block;
+  height: 38px;
+  accent-color: #18634e;
+}
+.asv .slider-info button {
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.slider-info output {
+  font-weight: bold;
+}
+.asv button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+.inspection {
+  flex: 1;
+  background: #dae7dc;
+}
+.inspection .overline {
+  margin-bottom: 7px;
+}
+#feature-area {
+  white-space: nowrap;
+}
+#feature-area:not(:empty):before {
+  content: " · ";
+}
+.asv-foot {
+  padding-top: 18px;
+  gap: 32px;
+  color: #465d52;
+}
+.asv-foot span {
+  flex: none;
+}
+#laboratorio .asv-foot p {
+  font-size: 13px;
+}
+@media (max-width: 1050px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr) 265px;
+  }
+  .reading > div {
+    padding: 14px;
+  }
+  .asv #coords {
+    display: none;
+  }
+  .asv .tools button {
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 880px) {
+  .desk {
+    display: block;
+  }
+  .reading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .inspection {
+    grid-column: 1/-1;
+  }
+  .asv .pathway button {
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+    font-size: 12px;
+  }
+  .asv-foot {
+    display: grid;
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) {
+  body.portfolio-page main #laboratorio {
+    padding-inline: 12px;
+  }
+  .asv .walk {
+    padding: 16px;
+    display: grid;
+    gap: 12px;
+  }
+  #laboratorio .walk #tour-play {
+    justify-self: start;
+    padding: 8px 12px;
+  }
+  .asv .pathway button {
+    font-size: clamp(9px, 2.55vw, 12px);
+    letter-spacing: -0.025em;
+  }
+  .asv .modes,
+  .asv .tools,
+  .asv .legend {
+    padding: 6px 8px;
+    gap: 3px;
+  }
+  .asv .modes,
+  .asv .tools {
+    justify-content: space-between;
+  }
+  .asv .modes button,
+  .asv .tools button {
+    padding: 6px;
+    font-size: 12px;
+    min-height: 40px;
+    gap: 4px;
+  }
+  .asv .modes button svg,
+  .asv #reset span {
+    display: none;
+  }
+  .asv .legend {
+    gap: 0 12px;
+  }
+  .legend label {
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .reading {
+    display: flex;
+  }
+  .reading .readout {
+    padding: 16px;
+  }
+  .asv dl {
+    margin-top: 10px;
+  }
+  .asv dl div {
+    padding: 3px 0;
+  }
+  .asv .scenario {
+    order: -1;
+  }
+  .asv .scenario p {
+    display: none;
+  }
+  #scale {
+    font-size: 9px;
+  }
+}
+@media (max-width: 370px) {
+  .asv .tools button span {
+    display: none;
+  }
+  .asv .tools button {
+    min-width: 37px;
+  }
+}
