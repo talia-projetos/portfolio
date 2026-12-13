@@ -50,3 +50,23 @@
 @media(max-width:1000px){.scene{height:clamp(340px,54vw,520px)}.scene-card{width:58%}.gallery-index{display:flex;overflow-x:auto}.gallery-index .index-item{flex:0 0 125px}}
 @media(max-width:760px){.scene{height:clamp(245px,68vw,390px)}.scene-card{width:65%;max-width:none}.scene-label{height:21px;padding:0 6px;font-size:8px}.scene-image{bottom:21px}.exhibition-meta{top:10px;left:10px;right:10px;font-size:8px}.exhibition-controls{grid-template-columns:1fr auto;padding:8px 10px;gap:5px;min-height:44px}.exhibition-hint{display:none}.exhibition-controls .controls{gap:4px}.exhibition-caption{grid-template-columns:1fr;gap:12px;padding:18px 0 14px}.scene-pending{gap:6px}.scene-pending small,.scene-pending>span{font-size:8px}.gallery-index .index-item{flex-basis:112px}}
 @media(prefers-reduced-motion:reduce){.scene-card{transition:none!important}}
+
+/* REV 17 — profile archive, reversible hover interaction, no enlargement */
+.profile-exhibition{background:#0a1d21;border:1px solid #91b6ab25}.profile-exhibition:before{background:radial-gradient(ellipse at 50% 43%,#203b3e 0%,#0d2428 57%,#0a1d21 100%)}
+.profile-scene{position:relative;height:clamp(365px,42vw,580px);overflow:hidden;isolation:isolate;touch-action:pan-y}
+.profile-visuals{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+.profile-card{position:absolute;left:var(--x);top:49%;width:min(55%,690px);aspect-ratio:1.42;margin:0;transform:translate(-50%,-50%) perspective(1350px) rotateY(var(--ry)) scale(var(--scale));transform-origin:center;z-index:var(--z);background:#fff;box-shadow:16px 16px 36px #0008;filter:brightness(var(--shade));transition:left .68s cubic-bezier(.2,.76,.2,1),transform .68s cubic-bezier(.2,.76,.2,1),filter .35s ease;overflow:hidden;border:1px solid #9eb6ad64}
+.profile-card img{width:100%;height:calc(100% - 24px);object-fit:contain;background:#fff;display:block}.profile-card figcaption{position:absolute;inset:auto 0 0;height:24px;line-height:24px;padding:0 9px;background:#18373b;color:#dce9df;font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.profile-card.active{filter:brightness(1);box-shadow:0 20px 48px #0009;border-color:#e3e7df}.profile-card.active figcaption{background:#e9eee6;color:#173a3f}
+.profile-targets{position:absolute;inset:40px 0 0;z-index:50;display:grid;grid-template-columns:repeat(var(--count,5),minmax(0,1fr))}
+.profile-target{position:relative;border:0;min-width:0;padding:0;background:transparent;color:#91aaa2;cursor:pointer;outline-offset:-5px}
+.profile-target span{position:absolute;bottom:11px;left:50%;transform:translateX(-50%);font:10px/1.2 monospace;padding:4px 8px;border-top:1px solid #acc6bc40}
+.profile-target[aria-pressed=true] span{color:#e9e8de;border-top-color:#d4a62a}
+.profile-target:focus-visible{outline:1px dashed #d4a62a}
+.profile-axis{position:absolute;left:3%;right:3%;bottom:37px;height:1px;background:#a9c8be25;pointer-events:none}
+.profile-footer{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid #aac9bd25;font:10px/1.4 Arial,sans-serif;color:#a6c1b6;letter-spacing:.04em}.profile-footer span:nth-child(2),.profile-footer .profile-mobile-hint{text-align:center}.profile-footer span:last-child{text-align:right}.profile-mobile-hint{display:none}
+.profile-gallery .gallery-index{grid-template-columns:repeat(var(--count,5),minmax(0,1fr))}
+.profile-gallery #profile-method[hidden]{display:none}
+@media(max-width:1000px){.profile-scene{height:clamp(315px,47vw,490px)}.profile-card{width:57%}.profile-gallery .gallery-index{display:flex;overflow-x:auto}}
+@media(max-width:760px){.profile-scene{height:clamp(260px,73vw,390px)}.profile-card{width:76%}.profile-card figcaption{height:19px;line-height:19px;font-size:8px}.profile-card img{height:calc(100% - 19px)}.profile-targets{top:25px}.profile-target span{font-size:8px;padding:3px 4px}.profile-footer{padding:9px 10px;font-size:9px}.profile-desktop-hint{display:none}.profile-mobile-hint{display:block;text-align:center}}
+@media(pointer:coarse){.profile-desktop-hint{display:none}.profile-mobile-hint{display:block;text-align:center}}
+@media(prefers-reduced-motion:reduce){.profile-card{transition:none!important}}
