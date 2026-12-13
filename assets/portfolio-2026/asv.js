@@ -345,7 +345,10 @@
     $("tour-play-label").textContent = t;
     play.setAttribute("aria-label", t);
   }
+  let autoStart;
   function stop() {
+    autoStart?.disconnect();
+    autoStart = null;
     clearTimeout(timer);
     timer = null;
     label();
@@ -377,6 +380,8 @@
     label();
   }
   play.onclick = () => {
+    autoStart?.disconnect();
+    autoStart = null;
     if (timer !== null) {
       stop();
       return;
@@ -434,4 +439,16 @@
   calculate();
   display(all, "outside", "all");
   label();
+
+  // Só a primeira entrada no laboratório pode iniciar a sequência.
+  if ("IntersectionObserver" in window &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    autoStart = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.5 || current !== -1 || autoStart === null) return;
+      autoStart.disconnect();
+      autoStart = null;
+      advance();
+    }, {threshold: 0.5});
+    autoStart.observe(play.closest(".walk"));
+  }
 })();
