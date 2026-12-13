@@ -29,3 +29,12 @@ body.archive .archive-dock{position:static;background:none;margin: auto auto 0;w
 
 /* Editorial prose alignment: keep headings, labels and institutional metadata unchanged. */
 body.portfolio-page main p:not(.org):not(.role):not(.lead):not(.eyebrow):not(.kicker):not(.loc):not(.note):not(.demo-feedback):not(.demo-note),body.archive main p:not(.subline){text-align:justify;text-align-last:left;hyphens:auto;overflow-wrap:break-word}
+
+/* Final editorial consistency: readable justified prose without automatic word splitting. */
+body.portfolio-page main p:not(.org):not(.role):not(.lead):not(.eyebrow):not(.kicker):not(.loc):not(.note):not(.demo-feedback):not(.demo-note),body.archive main p:not(.subline){hyphens:none;overflow-wrap:break-word;text-align-last:left}
+body.portfolio-page main h1,body.portfolio-page main h2,body.portfolio-page main h3{overflow-wrap:normal;text-wrap:balance}
+body.portfolio-page main img{max-width:100%}
+body.portfolio-page .portfolio-back svg,body.archive .portfolio-back svg{flex:0 0 auto}
+body.portfolio-page .portfolio-back,body.archive .portfolio-back{min-height:30px;justify-content:center}
+body.portfolio-page main button:focus-visible,body.portfolio-page main select:focus-visible{outline:2px solid #d4a62a;outline-offset:3px}
+@media(max-width:480px){.portfolio-dock .portfolio-tabs a{min-height:46px}.portfolio-dock .portfolio-footer-line{gap:8px;font-size:9px}}
