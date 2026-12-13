@@ -6,6 +6,14 @@
   const list = $("commands"),
     play = $("arena-play"),
     speed = $("arena-speed");
+  const trail = route.cloneNode(false);
+  trail.id = "arena-trail";
+  trail.setAttribute("stroke", "#9cf9d3");
+  trail.setAttribute("stroke-width", "3.5");
+  trail.setAttribute("opacity", "1");
+  trail.setAttribute("stroke-dasharray", String(length));
+  trail.setAttribute("stroke-dashoffset", String(length));
+  route.after(trail);
   const steps = [
     [
       "Seguir a linha",
@@ -70,6 +78,7 @@
       "transform",
       "translate(" + p.x + " " + p.y + ") rotate(" + angle + ")",
     );
+    trail.setAttribute("stroke-dashoffset", String(length - distance));
     const pct = Math.floor((100 * distance) / length);
     $("arena-pct").textContent = pct + "%";
     $("arena-progress").style.width = pct + "%";
@@ -131,6 +140,8 @@
     for (const row of list.children) {
       row.className = "";
       row.removeAttribute("aria-describedby");
+      row.removeAttribute("aria-current");
+      row.removeAttribute("aria-invalid");
     }
   }
   function move(from, to) {
@@ -212,14 +223,17 @@
     [...list.children].forEach(
       (row, j) => (row.className = j < i ? "done" : j === i ? "current" : ""),
     );
+    for (const row of list.children) row.removeAttribute("aria-current");
+    list.children[i].setAttribute("aria-current", "step");
     if (order[i] !== i) {
+      list.children[i].setAttribute("aria-invalid", "true");
       status("Revisar");
       list.children[i].setAttribute("aria-describedby", "arena-note");
       readings(
         "Revise o passo " + (i + 1),
         i === 3 ? "Fora da linha" : "Linha detectada",
         i === 2 || i === 1 ? "Obstáculo" : "Livre",
-        hints[i],
+        "“" + steps[order[i]][0] + "” veio antes da hora. " + hints[i],
       );
       return false;
     }
@@ -245,11 +259,12 @@
     if (distance === length) {
       status("Concluído");
       list.lastElementChild.className = "done";
+      list.lastElementChild.removeAttribute("aria-current");
       readings(
         "Concluído",
         "Linha detectada",
         "Livre",
-        "Sequência correta. O robô chegou ao destino.",
+        "O robô detectou o bloqueio, fez o desvio e reencontrou a linha.",
       );
       return;
     }
