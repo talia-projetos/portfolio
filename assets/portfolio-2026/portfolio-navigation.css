@@ -94,3 +94,43 @@ body.portfolio-page main :is(.hero,.robot-hero,.social-hero) h1 :is(span,strong,
     margin:14px 0 18px;
   }
 }
+
+/* Ritmo de leitura e navegação nas cinco áreas */
+body.portfolio-page main {font-kerning:normal}
+body.portfolio-page main :is(.experience-period,.credential-date,.vol-role,.eyebrow,.byline) {font-variant-numeric:tabular-nums}
+body.portfolio-page main :is(.copy,.profile-focus article,.experience-entry,.vol-grid article,.story,.demo,.robot-hero,.bio) p {
+  line-height:1.62;
+  text-wrap:pretty;
+}
+body.portfolio-page main :is(.project .copy,.profile-focus article,.experience-entry) p {
+  font-size:clamp(14px,1.07vw,16px);
+}
+body.portfolio-page main :is(.project .copy,.profile-focus article,.experience-entry,.challenges article) p:not(.role):not(.org) {
+  text-align:start!important;
+}
+body.portfolio-page main :is(.project .copy,.vol-grid,.experience-entry,.profile-focus) h3 {line-height:1.2}
+.portfolio-dock .portfolio-tabs a:focus-visible,body.archive .archive-dock .item:focus-visible{
+  outline:2px solid #17524a;outline-offset:-4px;
+}
+@media (prefers-reduced-motion:no-preference){
+  .portfolio-dock .portfolio-tabs a,body.archive .archive-dock .item,.portfolio-back,
+  body.portfolio-page main :is(.social-index a,.contact a,.showcase button,.phases button,.pager button) {
+    transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  body.portfolio-page .portfolio-tabs a:after,body.archive .portfolio-tabs a.active:after {
+    animation:tab-mark .22s ease-out;
+  }
+  @keyframes tab-mark{from{scale:.2 1;opacity:.45}}
+  body.portfolio-page main :is(.contact,.profile-focus) a svg {transition:transform .18s ease-out}
+  body.portfolio-page main :is(.contact,.profile-focus) a:is(:hover,:focus-visible) svg {transform:translate(2px,-2px)}
+  body.portfolio-page #hub .demo:not([hidden]) {animation:show-sample .22s ease-out}
+  @keyframes show-sample{from{opacity:.6;transform:translateY(4px)}}
+}
+@media(max-width:640px){
+  body.portfolio-page main :is(.story,.vol-grid article,.copy,.demo,.bio,.robot-hero) p {font-size:15px;line-height:1.58}
+  body.portfolio-page main :is(.project .copy,.experience-entry,.profile-focus article) p {font-size:14px}
+  body.portfolio-page .portfolio-dock .portfolio-tabs a,body.archive .archive-dock .portfolio-tabs .item .name {
+    font-size:clamp(10px,3.05vw,13px);line-height:1.16;
+  }
+  body.portfolio-page main .showcase button{min-height:48px}
+}
