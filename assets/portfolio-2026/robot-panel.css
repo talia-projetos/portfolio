@@ -1,0 +1,225 @@
+#hub-simulacao .arena-layout {
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 35%, 400px);
+}
+#hub-simulacao .arena-monitor {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  background: #122537;
+  font:
+    14px/1.45 Arial,
+    sans-serif;
+  min-width: 0;
+}
+.arena-monitor .program header,
+.distance-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.arena-monitor .program header {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #f4f8fb;
+  margin: 0;
+  width: 100%;
+}
+.arena-monitor .program header strong {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+#step-count {
+  font: 12px monospace;
+  color: #bbd3e3;
+}
+#hub-simulacao #commands {
+  gap: 5px;
+  margin: 13px 0 10px;
+}
+#hub-simulacao #commands li {
+  grid-template-columns: 24px 20px minmax(0, 1fr) auto auto;
+  gap: 5px;
+  align-items: center;
+  min-height: 49px;
+  padding: 4px 5px 4px 10px;
+  border: 1px solid #37556b;
+  border-radius: 6px;
+  background: #1c354a;
+  font-size: 14px;
+  line-height: 1.24;
+}
+#commands li > svg {
+  color: #8be3cb;
+}
+#commands li[data-id="1"] > svg {
+  color: #f8bb77;
+}
+#commands li[data-id="2"] > svg {
+  color: #bcaffc;
+}
+#commands li[data-id="3"] > svg {
+  color: #90c7ff;
+}
+#hub-simulacao #commands button {
+  border-radius: 4px;
+  background: #102739;
+  width: 36px;
+  height: 38px;
+  color: #d8e9f8;
+}
+#hub-simulacao #commands button:disabled {
+  visibility: hidden;
+}
+#hub-simulacao #commands button:hover {
+  background: #42647b;
+}
+#hub-simulacao #commands li:is(.over, .current) {
+  background: #174947;
+  box-shadow: inset 3px 0 #87e6c2;
+  border-color: #79d7b7;
+}
+#hub-simulacao #commands li.done small {
+  color: #8ce3c1;
+  font-size: 0;
+}
+#commands li.done small:after {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(-45deg);
+  margin-top: -4px;
+}
+#hub-simulacao #commands li:focus-visible {
+  outline: 2px dashed #a3e7e0;
+  outline-offset: 1px;
+}
+#hub-simulacao .program[data-error="true"] #commands .current {
+  background: #473435;
+  border-color: #ffb266;
+  box-shadow: inset 3px 0 #ffb266;
+}
+.guidance {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 79px;
+  background: #193746;
+  color: #9ae1ce;
+  padding: 9px 12px;
+  border-radius: 5px;
+}
+.guidance b {
+  font-size: 14px;
+}
+#hub-simulacao #arena-note {
+  min-height: 0;
+  font-size: 13px;
+  line-height: 1.42;
+  color: #e2ebee;
+}
+.program[data-error="true"] .guidance {
+  background: #423334;
+  color: #ffca8e;
+}
+.arena-state[data-state="Revisar"] {
+  color: #ffd29a;
+}
+.arena-state[data-state="Revisar"] i {
+  background: #ffb266;
+}
+.telemetry .distance-label strong {
+  font-weight: 500;
+  font-size: 14px;
+}
+#arena-pct {
+  font: bold 17px/1.25 Arial;
+  font-variant-numeric: tabular-nums;
+  color: #bcf1df;
+}
+.telemetry .arena-bar {
+  height: 6px;
+  border-radius: 6px;
+  margin: 7px 0 16px;
+}
+.readings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.readings > div {
+  display: grid;
+  gap: 5px;
+}
+.readings > div + div {
+  border-left: 1px solid #456173;
+  padding-left: 14px;
+}
+.readings span {
+  font-size: 12px;
+  color: #b2c9dd;
+}
+.readings b {
+  font: 500 14px Arial;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.readings b:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8bdec2;
+  flex: none;
+}
+.readings b[data-alert="true"]:before {
+  background: #ffc17b;
+}
+@media (max-width: 900px) {
+  #hub-simulacao .arena-layout {
+    grid-template-columns: 1fr;
+  }
+  #hub-simulacao .arena-monitor {
+    padding: 15px;
+    gap: 16px;
+  }
+  #hub-simulacao #commands button {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 440px) {
+  #hub-simulacao .arena-monitor {
+    padding: 12px;
+  }
+  #hub-simulacao #commands li {
+    grid-template-columns: 20px 18px minmax(0, 1fr) auto auto;
+    gap: 4px;
+    padding-left: 7px;
+    font-size: 13px;
+  }
+  .readings b {
+    font-size: 13px;
+  }
+  .readings > div + div {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 360px) {
+  #hub-simulacao #commands li {
+    grid-template-columns: 19px minmax(0, 1fr) auto auto;
+  }
+  #commands li > svg {
+    display: none;
+  }
+  #hub-simulacao #commands button {
+    width: 35px;
+  }
+}
