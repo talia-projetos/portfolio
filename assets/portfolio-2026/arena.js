@@ -1,0 +1,115 @@
+(() => {
+  const $ = id => document.getElementById(id);
+  const route = $('arena-route'), robot = $('arena-robot'), length = route.getTotalLength();
+  const list = $('commands'), play = $('arena-play'), speed = $('arena-speed');
+  const steps = [
+    ['Seguir a linha','Linha detectada','Livre','O robô segue a trilha até a aproximação do obstáculo.'],
+    ['Detectar obstáculo','Linha detectada','Obstáculo','O sensor de distância identifica o bloqueio.'],
+    ['Contornar obstáculo','Fora da linha','Desvio','O robô desvia pelo caminho superior.'],
+    ['Retomar a linha','Linha detectada','Livre','O robô volta à linha e segue até a chegada.']
+  ];
+  const hints = [
+    'O robô ainda está na partida. Qual comando o faz avançar pela trilha?',
+    'Há algo adiante. Use o sensor de distância antes de mudar de direção.',
+    'A linha está bloqueada. Que movimento evita o obstáculo?',
+    'O caminho está livre. Volte à trilha para chegar ao fim.'
+  ];
+  const order = [0,2,1,3];
+  let distance = 0, state = 'Pronto', frame, last, active = -1, drag;
+  const boundaries = [288,306,447].map(x=>{
+    let lo=0,hi=length;
+    for(let i=0;i<20;i++){
+      const mid=(lo+hi)/2;
+      if(route.getPointAtLength(mid).x<x)lo=mid;else hi=mid;
+    }
+    return hi;
+  });
+  function draw(){
+    const p=route.getPointAtLength(distance),q=route.getPointAtLength(Math.min(length,distance+1)),r=route.getPointAtLength(Math.max(0,distance-1));
+    const angle=Math.atan2(q.y-r.y,q.x-r.x)*180/Math.PI;
+    robot.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+angle+')');
+    const pct=Math.floor(100*distance/length);
+    $('arena-pct').textContent=pct+'%';
+    $('arena-progress').style.width=pct+'%';
+  }
+  function status(s){
+    state=s;
+    const running=s==='Em movimento';
+    $('arena-state').textContent=s;
+    $('arena-play-label').textContent=running?'Pausar':s==='Pausado'?'Continuar':s==='Concluído'?'Repetir programa':'Executar programa';
+    $('arena-play-icon').setAttribute('d',running?'M6 5h4v14H6zM14 5h4v14h-4z':'M8 5l12 7-12 7Z');
+    list.parentElement.dataset.error=String(s==='Revisar');
+  }
+  function readings(action,color,sensor,note){
+    $('arena-action').textContent=action;
+    $('arena-color').textContent=color;
+    $('arena-distance').textContent=sensor;
+    $('arena-note').textContent=note;
+    $('arena-beam').setAttribute('fill',sensor==='Obstáculo'?'#ffc58b':'#8ce3c1');
+  }
+  function reset(){
+    cancelAnimationFrame(frame);last=0;distance=0;active=-1;draw();status('Pronto');
+    readings('Aguardando','Linha detectada','Livre','Organize os comandos e execute o programa.');
+    for(const row of list.children)row.className='';
+  }
+  function move(from,to){
+    if(from===to||to<0||to>=order.length)return;
+    order.splice(to,0,order.splice(from,1)[0]);reset();render();
+    list.children[to].focus({preventScroll:true});
+    $('arena-note').textContent=steps[order[to]][0]+' na posição '+(to+1)+'. Execute para testar.';
+  }
+  function render(){
+    list.replaceChildren();
+    order.forEach((id,i)=>{
+      const row=document.createElement('li');
+      row.tabIndex=0;row.draggable=true;
+      row.innerHTML='<small>0'+(i+1)+'</small><span>'+steps[id][0]+'</span>';
+      for(const delta of [-1,1]){
+        const button=document.createElement('button');
+        button.type='button';button.disabled=i+delta<0||i+delta>=order.length;
+        button.setAttribute('aria-label',(delta<0?'Subir ':'Descer ')+steps[id][0]);
+        button.innerHTML='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="'+(delta<0?'M3 10l5-5 5 5':'M3 6l5 5 5-5')+'"/></svg>';
+        button.onclick=()=>move(i,i+delta);row.append(button);
+      }
+      row.onkeydown=e=>{
+        if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();move(i,i+(e.key==='ArrowUp'?-1:1))}
+      };
+      row.ondragstart=e=>{drag=i;e.dataTransfer.setData('text/plain',String(i))};
+      row.ondragover=e=>{if(drag!=null){e.preventDefault();row.classList.add('over')}};
+      row.ondragleave=()=>row.classList.remove('over');
+      row.ondragend=()=>{drag=null;for(const item of list.children)item.classList.remove('over')};
+      row.ondrop=e=>{e.preventDefault();row.classList.remove('over');if(drag!=null)move(drag,i);drag=null};
+      list.append(row);
+    });
+  }
+  function enter(i){
+    if(active===i)return true;
+    active=i;
+    [...list.children].forEach((row,j)=>row.className=j<i?'done':j===i?'current':'');
+    if(order[i]!==i){
+      status('Revisar');
+      readings('Rever passo '+(i+1),i===3?'Fora da linha':'Linha detectada',i===2?'Obstáculo':'Livre',hints[i]);
+      return false;
+    }
+    readings(...steps[i]);return true;
+  }
+  function tick(t){
+    const dt=last?Math.min(t-last,80):0;last=t;
+    const next=Math.min(length,distance+dt*Number(speed.value)*length/(active===1?49000:11000));
+    const i=boundaries.filter(d=>next>=d).length;
+    if(!enter(i)){distance=boundaries[i-1]||0;draw();return}
+    distance=next;draw();
+    if(distance===length){
+      status('Concluído');list.lastElementChild.className='done';
+      readings('Concluído','Linha detectada','Livre','Sequência correta. O robô chegou ao destino.');return;
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  play.onclick=()=>{
+    if(state==='Em movimento'){cancelAnimationFrame(frame);status('Pausado');return}
+    if(state!=='Pausado')reset();
+    last=0;status('Em movimento');frame=requestAnimationFrame(tick);
+  };
+  $('arena-reset').onclick=reset;
+  render();reset();
+})();
