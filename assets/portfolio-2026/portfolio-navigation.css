@@ -64,3 +64,26 @@ body.portfolio-page main .index-row .arrow {display:grid;place-items:center}
   body.portfolio-page main :is(.record,.workline,.career-row,.vol-role,.arena-monitor,.qtools) p {text-align:left}
   body.portfolio-page .portfolio-back {min-height:42px}
 }
+
+/* Mesma escala em todas as prévias e em todas as páginas internas. */
+body.archive main #headline.headline {
+  font-size:clamp(32px,4vw,64px);
+  font-size:min(13cqi,68px);
+  line-height:1.02;
+  letter-spacing:-.065em;
+}
+body.portfolio-page main :is(.hero,.robot-hero,.social-hero) h1 {
+  font-size:clamp(44px,6vw,82px);
+  line-height:1.02;
+  margin:18px 0 22px;
+}
+body.portfolio-page main :is(.hero,.robot-hero,.social-hero) h1 :is(span,strong,em) {
+  font-size:inherit;
+  line-height:inherit;
+}
+@media(max-width:600px){
+  body.portfolio-page main :is(.hero,.robot-hero,.social-hero) h1 {
+    font-size:clamp(37px,11.25vw,54px);
+    margin:14px 0 18px;
+  }
+}
