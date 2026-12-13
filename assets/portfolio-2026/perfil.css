@@ -1,0 +1,279 @@
+body.portfolio-page {
+  background-color: #102e31;
+}
+.wrap .hero {
+  display: grid;
+  grid-template-columns: 1.13fr 0.94fr;
+  grid-template-areas: "name portrait" "bio portrait";
+  gap: 24px 6%;
+  padding: clamp(38px, 5vw, 72px) 0;
+  align-items: center;
+}
+.identity {
+  grid-area: name;
+  align-self: end;
+}
+.hero .identity h1 {
+  font:
+    500 clamp(58px, 7.8vw, 110px)/0.92 Arial,
+    sans-serif;
+  letter-spacing: -0.075em;
+  margin: 23px 0;
+}
+.identity h1 em {
+  display: block;
+  font:
+    italic 1.06em/0.96 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+}
+.identity .loc {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font: 12px monospace;
+  color: #c7dbcd;
+  margin: 0;
+}
+.loc i {
+  height: 1px;
+  width: 46px;
+  background: #cfae68;
+}
+.hero .portrait {
+  grid-area: portrait;
+  align-self: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  box-shadow: 12px 12px 0 #24494a;
+}
+.hero .portrait img {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+}
+.bio {
+  grid-area: bio;
+  align-self: start;
+}
+.wrap .hero .bio p {
+  max-width: 62ch;
+  font-size: 16px;
+  color: #cee0d7;
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+body.portfolio-page .hero .bio p.lead {
+  font:
+    400 clamp(19px, 1.65vw, 25px)/1.36 Arial,
+    sans-serif;
+  letter-spacing: -0.022em;
+  text-align: left;
+  color: #faf6e9;
+  text-wrap: pretty;
+}
+.hero .contact {
+  margin: 16px 0 0;
+  gap: 26px;
+}
+.contact a,
+.profile-jumps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 0;
+}
+.contact svg,
+.profile-focus svg {
+  color: #ebc677;
+  flex: none;
+}
+.profile-jumps {
+  display: flex;
+  gap: 32px;
+  border-top: 1px solid #7da09666;
+  padding: 6px 0;
+}
+.profile-jumps a {
+  color: #c4d9d1;
+}
+.wrap a:hover,
+.profile-focus a:hover h3 {
+  color: #ffdb8b;
+}
+.wrap .section {
+  padding: clamp(36px, 5vw, 64px) 0;
+  scroll-margin-top: 8px;
+}
+.wrap .section h2 {
+  font:
+    normal clamp(36px, 4.4vw, 61px)/1.07 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 14px 0 0;
+}
+.wrap .kicker {
+  color: #edc77d;
+}
+.wrap .profile-focus {
+  gap: 4%;
+  margin-top: 30px;
+}
+.wrap .profile-focus article,
+.wrap .resume-section :is(.experience-group, .credential-column) {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.wrap .profile-focus h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 21px;
+  margin: 10px 0;
+  color: #f4f1e6;
+}
+.wrap .profile-focus a {
+  display: block;
+  text-decoration: none;
+  border-top: 1px solid #7da09688;
+  padding: 16px 0 0;
+}
+.wrap .profile-focus p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.wrap .resume-heading {
+  display: block;
+  margin-bottom: 34px;
+}
+.wrap .resume-section :is(.experience-columns, .credentials) {
+  gap: 5%;
+}
+.wrap .resume-section .resume-column-heading {
+  border-bottom: 1px solid #72948e;
+  padding-bottom: 14px;
+}
+.wrap .resume-column-heading h3 {
+  color: #c4e5d5;
+  font-size: 18px;
+}
+.wrap .resume-column-heading span {
+  font-size: 13px;
+  color: #c4e5d5;
+}
+.wrap .resume-section .experience-entry {
+  position: relative;
+  padding: 22px 0 22px 22px;
+  border: 0;
+  border-left: 1px solid #77978e66;
+  margin-left: 4px;
+}
+.experience-entry:before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: -5px;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: #102e31;
+  border: 1px solid #b0ccc1;
+}
+.experience-group:first-child .experience-entry:before {
+  background: #edc77d;
+  border-color: #edc77d;
+}
+.wrap .resume-section :is(.experience-period, .credential-date) {
+  font: 12px/1.45 monospace;
+  color: #ebcf98;
+}
+.wrap .resume-section .org {
+  color: #9fd4c7;
+  font-size: 14px;
+}
+.wrap .resume-section .experience-description {
+  color: #c6d6d1;
+  font-size: 15px;
+}
+.wrap .resume-section .credential-column:last-child .credential-list article {
+  padding: 16px 0;
+}
+@media (max-width: 940px) {
+  .wrap .hero {
+    grid-template-columns: 1fr 0.78fr;
+    grid-template-areas: "name portrait" "bio bio";
+    gap: 32px 24px;
+  }
+  .hero .identity {
+    align-self: center;
+  }
+  .wrap .hero .bio p {
+    max-width: none;
+  }
+  .wrap .profile-focus {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .wrap .resume-section :is(.experience-columns, .credentials) {
+    gap: 32px;
+    grid-template-columns: 1fr;
+  }
+  .wrap .resume-section .experience-entry:before {
+    top: 26px;
+  }
+}
+@media (max-width: 620px) {
+  .wrap .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas: "name" "portrait" "bio";
+    gap: 26px;
+  }
+  .hero .identity h1 {
+    font-size: clamp(45px, 12.9vw, 78px);
+    margin: 16px 0;
+  }
+  .hero .identity em {
+    display: inline;
+  }
+  .hero .portrait {
+    width: calc(100% - 8px);
+    box-shadow: 8px 8px 0 #24494a;
+  }
+  .profile-jumps {
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .profile-jumps a {
+    font-size: 12px;
+  }
+  .wrap .hero .bio p {
+    font-size: 15px;
+  }
+  .wrap .resume-heading {
+    margin-bottom: 24px;
+  }
+  .wrap .resume-section .experience-entry {
+    padding-left: 18px;
+  }
+  .wrap .section h2 {
+    font-size: clamp(31px, 8.3vw, 43px);
+  }
+}
+body.portfolio-page main.wrap .resume-section .org,
+body.portfolio-page main.wrap .hero .loc {
+  text-align: left;
+}
+@media (max-width: 440px) {
+  body.portfolio-page
+    main.wrap
+    :is(.profile-focus article, .experience-entry)
+    p {
+    text-align: left;
+  }
+}
