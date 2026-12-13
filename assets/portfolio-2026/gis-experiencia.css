@@ -14,3 +14,6 @@
 #laboratorio .qtop{padding:8px 12px}#laboratorio .qtools{padding:6px 10px;gap:5px}#laboratorio .qtools button{padding:5px 8px}
 #laboratorio .layers,#laboratorio .attributes{padding:10px}#laboratorio .qtitle{margin-bottom:8px;padding-bottom:6px}#laboratorio .layer{padding:2px 0;margin-bottom:5px;font-size:10px}#laboratorio .feature-name{font-size:16px;margin:6px 0 8px}#laboratorio .attr{padding:7px 0}#laboratorio .attr strong{font-size:12px}#laboratorio .alert{font-size:10px;padding:7px;margin-top:8px}#laboratorio .summary{max-width:1040px;margin-inline:auto}#laboratorio .summary strong{font-size:clamp(21px,2.4vw,30px)}#laboratorio .qbottom{padding:5px 9px}
 @media(max-width:1000px){#laboratorio .qbody{grid-template-columns:135px minmax(0,1fr)}#laboratorio .map-canvas{height:340px}#laboratorio .attributes{padding:10px}}@media(max-width:760px){#laboratorio .qbody{grid-template-columns:1fr}#laboratorio .map-canvas{height:auto;aspect-ratio:1.47}#laboratorio .map-canvas svg{height:100%;width:100%}#laboratorio .layer{font-size:11px}}
+
+/* REV 15: standard cartographic gallery */
+.filmstrip .thumb{align-items:center}.filmstrip .thumb img,.filmstrip .atlas-thumb{aspect-ratio:1.42;object-fit:contain;background:#fff}.filmstrip .atlas-thumb{background:#e6ece5;color:#426b63}.filmstrip .atlas-thumb b{color:#173a3f}
