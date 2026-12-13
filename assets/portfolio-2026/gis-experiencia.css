@@ -97,3 +97,8 @@ body.portfolio-page main .technical-pair {grid-template-columns:repeat(2,minmax(
   #competencias .gis-competencies {grid-template-columns:1fr}
   #riossoma .riossoma-variant .riossoma-variant-art {height:32vw}
 }
+#cartografia .profile-visuals {container-type:size}
+@supports (width: 1cqh) {
+  #cartografia .profile-card {width:min(57%,calc(132cqh - 112px),690px);top:50%}
+  @media(max-width:680px){#cartografia .profile-card {width:min(80%,calc(138cqh - 80px))}}
+}
