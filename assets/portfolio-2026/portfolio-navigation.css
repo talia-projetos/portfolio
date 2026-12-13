@@ -1,7 +1,8 @@
 /* Shared navigation — archive folder tabs */
 :root{--archive-tabs-paper:#f3efe7;--archive-tabs-inactive:#cddbd3;--archive-tabs-ink:#173a3f;--archive-tabs-accent:#d4a62a}
-body.portfolio-page{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));min-height:100svh}
-.portfolio-dock{position:fixed;bottom:0;left:0;right:0;z-index:100;isolation:isolate;background:linear-gradient(to top,var(--archive-tabs-paper) 0 9px,transparent 9px);width:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.portfolio-page{padding-bottom:0;min-height:100svh;display:flex;flex-direction:column}
+body.portfolio-page>main{flex:1 0 auto}
+.portfolio-dock{position:static;flex:none;margin-top:auto;isolation:isolate;background:linear-gradient(to top,var(--archive-tabs-paper) 0 9px,transparent 9px);width:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
 .portfolio-dock .portfolio-tabs{display:flex;align-items:flex-end;gap:0;width:min(1200px,calc(100% - 64px));margin:0 auto;padding:0 0 9px;max-width:none}
 .portfolio-dock .portfolio-tabs a{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;max-width:none;height:52px;padding:8px 10px 7px;border:0;background:none;clip-path:none;color:var(--archive-tabs-ink);font:700 13px/1.15 Arial,Helvetica,sans-serif;text-align:center;text-decoration:none;outline-offset:-9px}
 .portfolio-dock .portfolio-tabs a:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--archive-tabs-inactive);clip-path:polygon(0 100%,0 87%,2% 78%,4% 24%,6% 8%,9% 0,91% 0,94% 8%,96% 24%,98% 78%,100% 87%,100% 100%);transition:background .2s}
