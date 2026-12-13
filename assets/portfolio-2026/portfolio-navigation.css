@@ -29,6 +29,13 @@ body.archive .archive-dock{position:static;background:none;margin: auto auto 0;w
 
 /* Editorial prose alignment: keep headings, labels and institutional metadata unchanged. */
 body.portfolio-page main p:not(.org):not(.role):not(.lead):not(.eyebrow):not(.kicker):not(.loc):not(.note):not(.demo-feedback):not(.demo-note),body.archive main p:not(.subline){text-align:justify;text-align-last:left;hyphens:auto;overflow-wrap:break-word}
+@media(max-width:540px){
+  body.portfolio-page main p:not(.org):not(.role):not(.lead):not(.eyebrow):not(.kicker):not(.loc):not(.note):not(.demo-feedback):not(.demo-note) {
+    text-align:start;
+    hyphens:manual;
+    text-wrap:pretty;
+  }
+}
 
 /* Final editorial consistency: readable justified prose without automatic word splitting. */
 body.portfolio-page main p:not(.org):not(.role):not(.lead):not(.eyebrow):not(.kicker):not(.loc):not(.note):not(.demo-feedback):not(.demo-note),body.archive main p:not(.subline){hyphens:none;overflow-wrap:break-word;text-align-last:left}
