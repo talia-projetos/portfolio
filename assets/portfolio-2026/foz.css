@@ -1,0 +1,45 @@
+#cartografia .foz-study{display:grid;grid-template-columns:1fr minmax(0,46%);gap:6%;align-items:center;border-top:1px solid #b1bcb0;margin-top:18px;padding:40px 0;--deep:#133c37;color:var(--deep)}
+#cartografia .foz-study h3{font:normal clamp(32px,3.3vw,48px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:14px 0 20px}
+#cartografia :is(.foz-study,.foz-method) p{color:#254640;font:15px/1.6 Arial,sans-serif;text-align:left!important;margin:12px 0}
+.foz-key,.foz-coords{font:600 12px/1.4 monospace;letter-spacing:.045em;text-transform:uppercase}
+.foz-key{margin:26px 0 10px}
+.foz-options{border-bottom:1px solid #a8bcb1;margin-bottom:20px}
+.foz-options button{background:transparent;width:100%;display:grid;grid-template-columns:20px 57px 1fr 52px;align-items:center;gap:10px;text-align:left;border:0;border-top:1px solid #a8bcb1;padding:14px;color:var(--deep);font:600 15px Arial,sans-serif;cursor:pointer}
+.foz-options button span{font:12px monospace}
+.foz-options button i{background:#94a89950;height:6px}
+.foz-options button b{height:100%;display:block;background:#397967}
+.foz-options button strong{font:600 16px monospace;text-align:right}
+.foz-options button:hover{background:#dce5d7}
+.foz-options button[aria-pressed=true]{color:#fff9e7;background:var(--deep)}
+.foz-options button[aria-pressed=true] b{background:#fac760}
+.foz-coords,.foz-legend{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+#foz-map{position:relative;isolation:isolate;aspect-ratio:1;overflow:hidden;background:#143934}
+#foz-map img,#foz-map input{position:absolute;inset:0;width:100%;height:100%;margin:0;display:block}
+#foz-map input{opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:3}
+#foz-map:focus-within{outline:3px solid #a26612;outline-offset:4px}
+#foz-index{clip-path:inset(0 0 0 var(--cut));image-rendering:pixelated}
+#foz-map span{position:absolute;top:12px;left:12px;font:600 12px Arial,sans-serif;padding:7px 10px;background:#0e302ef0;color:#fffbe8}
+#foz-map span+span{left:auto;right:12px}
+.foz-line{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:white;box-shadow:0 0 4px #0006}
+.foz-line b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;display:grid;place-items:center;color:#173a3f;border-radius:50%;background:#fffceb;font:600 21px Arial;box-shadow:0 1px 6px #0004}
+.foz-legend{font:13px Arial,sans-serif}
+.foz-legend i{flex:1;height:10px;background:linear-gradient(to right,#c98969 16.66%,#ecc088 16.66% 33.33%,#e6dfa8 33.33% 50%,#93ba83 50% 66.66%,#468965 66.66% 83.33%,#105648 83.33%)}
+.foz-legend b{font-weight:400;margin-left:8px}
+.foz-legend b:before{content:"";display:inline-block;width:10px;height:10px;background:#214457;margin-right:5px}
+#cartografia #foz-guide{font-size:13px;margin:0}
+.foz-method{border-top:1px solid #b1bcb0;color:#183e39}
+.foz-method summary{cursor:pointer;font:600 16px/1.4 Arial,sans-serif;padding:18px 0}
+.foz-method a{text-decoration:underline;text-underline-offset:3px}
+.foz-method table{font:14px/1.4 monospace;border-collapse:collapse;width:min(100%,590px);text-align:right}
+.foz-method th,.foz-method td{padding:7px 4px;border-bottom:1px solid #b1bcb0}
+.foz-method th:first-child{text-align:left}
+@media(max-width:850px){
+ #cartografia .foz-study{grid-template-columns:1fr;gap:0;padding:27px 0}
+ .foz-view{width:min(100%,490px);margin:auto}
+ .foz-notes{display:contents}
+ .foz-notes .foz-take{order:3}
+ .foz-options{margin-bottom:6px}
+ .foz-key{margin-top:12px}
+ .foz-options button{padding:13px 8px;gap:6px}
+ .foz-method table,.foz-coords{font-size:11px}
+}
