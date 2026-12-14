@@ -11,7 +11,9 @@ h1,h2,h3,h4,p{margin:0}
 .contact a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:600 14px Arial,sans-serif}
 .contact svg{color:var(--gold)}
 .contact a:hover{color:var(--gold)}
-.life{max-width:75ch}
+.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 6%}
+.profile-page .chapters .life p:first-child{grid-column:1/-1;max-width:65ch;font:normal clamp(20px,2vw,26px)/1.38 Georgia,serif;letter-spacing:-.02em}
+@media(max-width:760px){.life{grid-template-columns:1fr;gap:14px}}
 .profile-focus,.experience-columns,.credential-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 6%;margin-top:30px}
 .profile-focus article{border-top:1px solid #bfc7b9;padding:17px 0 0}
 .profile-focus h3{font:600 22px/1.2 Arial,sans-serif;letter-spacing:-.035em;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 0}
