@@ -48,9 +48,9 @@
       const active = place.getAttribute('aria-pressed') !== 'true';
       for (const item of places)
         item.setAttribute('aria-pressed', String(active && item === place));
-      for (const feature of map.querySelectorAll('[data-area],[data-dot]'))
+      for (const feature of map.querySelectorAll('[data-area]'))
         feature.classList.toggle('selected', active &&
-          (feature.dataset.area || feature.dataset.dot) === place.dataset.uf);
+          feature.dataset.area === place.dataset.uf);
     };
   }
 })();
