@@ -9,7 +9,7 @@
       }
     };
   }
-  const shift = document.querySelector('.shift');
+
   const money = value => value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
   const percent = ratio => (100*ratio).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';
   const plan = [
@@ -18,86 +18,12 @@
     ['Organização','bandejas',400,5,210]
   ];
   const goal = plan.reduce((sum,[,,qty,price])=>sum+qty*price,0);
-  $('target6').textContent=money(goal);
-  plan.forEach(([label,unit,qty,price,done],i)=>{
-    const row=document.createElement('div');
-    row.className='activity6';
-    row.innerHTML='<div><b>'+label+'</b><small>'+qty+' '+unit+' × '+money(price)+' · '+percent(qty*price/goal)+' da meta</small></div>'+
-      '<label>Feito ('+unit+')<input type="number" min="0" max="999999" step="'+(unit==='kg'?'0.01':'1')+'" required aria-label="'+label+' em '+unit+'" value="'+done+'"></label><div class="sub6"></div>';
-    $('activities6').append(row);
-  });
-  function updateShift(){
-    let actual=0, valid=true;
-    shift.querySelectorAll('.activity6').forEach((row,i)=>{
-      const input=row.querySelector('input'), sub=row.querySelector('.sub6');
-      input.setAttribute('aria-invalid',String(!input.validity.valid));
-      if(!input.validity.valid){
-        valid=false;
-        sub.textContent=i===1?'Use 0 a 999999, até 2 decimais.':'Use um inteiro de 0 a 999999.';
-        return;
-      }
-      const amount=input.valueAsNumber*plan[i][3];
-      actual+=amount;
-      sub.innerHTML='<b>'+money(amount)+'</b><small>'+percent(amount/goal)+' da meta · '+percent(input.valueAsNumber/plan[i][2])+' da tarefa</small>';
-    });
-    $('actual6').textContent=valid?money(actual):'—';
-    $('balance6').innerHTML=valid?(actual>goal?'Acima da meta':'Saldo a executar')+'<b>'+money(Math.abs(goal-actual))+'</b>':'Verifique os campos';
-    shift.querySelector('progress').value=valid?Math.min(100,100*actual/goal):0;
-    $('pct6').textContent=valid?percent(actual/goal):'—';
-    shift.querySelector('output').textContent=valid?money(actual)+' de '+money(goal)+' · '+percent(actual/goal)+' da meta':'Corrija a quantidade para recalcular.';
-  }
-  shift.oninput=updateShift;
-  shift.onreset=()=>requestAnimationFrame(updateShift);
-  shift.onsubmit=e=>e.preventDefault();
-  updateShift();
-
   const cases=[
-    [17,23,'Captação','Tubulação junto ao curso de água.','A ficha recebida não informa a vazão.'],
-    [44,60,'Margem do rio','Trecho com solo exposto e marcas de passagem.','A fotografia anterior foi feita em outro ponto.'],
-    [67,17,'Cobertura vegetal','Clareira observada no limite do talhão.','O croqui fornecido não permite comparar os perímetros.'],
-    [76,74,'Recuperação','Mudas identificadas em linhas de plantio.','O registro de plantio coincide com o setor vistoriado.']
+    [17,23,'Captação','Solicitar documentação'],
+    [44,60,'Margem do rio','Programar nova vistoria'],
+    [67,17,'Cobertura vegetal','Enviar para análise técnica'],
+    [76,74,'Recuperação','Registrar conferência']
   ];
-  const saved=new Map(), pick=$('action6'), save=$('save6');
-  let current=0;
-  function showCase(i){
-    current=i;
-    const [,,name,obs,doc]=cases[i];
-    document.querySelectorAll('[data-case]').forEach(b=>{
-      b.setAttribute('aria-pressed',String(Number(b.dataset.case)===i));
-      b.classList.toggle('recorded',saved.has(Number(b.dataset.case)));
-    });
-    $('case6').textContent='P0'+(i+1)+' · '+name;
-    $('obs6').textContent='Campo · '+obs;
-    $('doc6').textContent='Documentação · '+doc;
-    pick.value=saved.get(i)||'';
-    save.disabled=true;
-    $('result6').textContent=pick.value?'Registrado · '+pick.value:'Aguardando encaminhamento';
-    $('total6').textContent=saved.size+' de 4 pontos com encaminhamento';
-  }
-  cases.forEach(([x,y,name],i)=>{
-    for(const parent of [$('sample-points'),document.querySelector('.route6')]){
-      const b=document.createElement('button');
-      b.type='button'; b.dataset.case=i;
-      b.textContent='0'+(i+1);
-      b.style.left=x+'%';b.style.top=y+'%';
-      b.setAttribute('aria-label','Ponto 0'+(i+1)+' · '+name);
-      b.onclick=()=>showCase(i);
-      parent.append(b);
-    }
-  });
-  pick.onchange=()=>{save.disabled=!pick.value||pick.value===saved.get(current)};
-  save.onclick=()=>{saved.set(current,pick.value);showCase(current)};
-  $('clear6').onclick=()=>{
-    saved.clear();
-    document.querySelectorAll('.layers input').forEach(input=>{input.checked=true;input.onchange()});
-    showCase(0);
-  };
-  showCase(0);
-  for (const input of document.querySelectorAll('.layers input')) {
-    input.onchange = () => $(input.getAttribute('aria-controls')).style.display = input.checked ? '' : 'none';
-    input.onchange();
-  }
-  // Os quadros automáticos são independentes da edição manual.
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const players = [];
   let visible = false;
@@ -108,31 +34,17 @@
     reel.innerHTML = `<div class="screen8">
       <div class="brand8"><img src="assets/portfolio-2026/media-${logo}.svg" alt=""><span>SIMULAÇÃO · DADOS FICTÍCIOS</span></div>
       <div class="line8"><span>${title}</span><span class="count8"></span></div><div class="stage11">${body}</div></div>
-      <div class="controls8"><button type="button"></button><button type="button">Experimentar</button></div>`;
+      `;
     panel.append(reel);
-    const back = document.createElement('button');
-    back.className = 'return8';
-    back.type = 'button';
-    back.textContent = '← Voltar à demonstração';
-    panel.querySelector('div').after(back);
-    const [toggle, manual] = reel.querySelectorAll('button');
-    manual.onclick = () => {
-      panel.classList.add('manual8');
-      sync();
-      back.focus();
-    };
-    back.onclick = () => {
-      panel.classList.remove('manual8');
-      sync();
-      manual.focus();
-    };
-    return {panel, toggle, reel};
+    const controls=document.createElement('div');
+    controls.className='controls8';
+    controls.innerHTML='<div class="steps11"></div><button class="play12" type="button"></button>';
+    panel.firstElementChild.append(controls);
+    return {panel, toggle:controls.lastElementChild, reel};
   }
   function player(view, size, delay, draw) {
     let index=0, playing=!motion.matches, timer;
-    const steps=document.createElement('div');
-    steps.className='steps11';
-    view.panel.firstElementChild.append(steps);
+    const steps=view.panel.querySelector('.steps11');
     for(let n=0;n<size;n++){
       const btn=document.createElement('button');
       btn.type='button';
@@ -152,7 +64,7 @@
       clearInterval(timer);
       view.toggle.textContent = playing ? 'Pausar' : 'Reproduzir';
       view.toggle.classList.toggle('paused8',!playing);
-      if(view.panel.hidden || view.panel.classList.contains('manual8') || document.hidden || !visible) return;
+      if(view.panel.hidden || document.hidden || !visible) return;
       if(!playing) return;
       let elapsed=0;
       const tick=view.panel.id==='sample-hub'?200:delay;
@@ -203,7 +115,7 @@
     <div class="field8"><div class="report8"><b></b><span></span></div></div>
     <div class="result8"></div>`);
   const field=gis.reel.querySelector('.field8');
-  const map=document.querySelector('.map6 svg').cloneNode(true);
+  const map=$('map12').content.querySelector('svg').cloneNode(true);
   map.querySelectorAll('[id]').forEach(el=>{
     const previous=el.id;
     el.id='auto-'+previous;
@@ -227,7 +139,7 @@
     pins.forEach((pin,j)=>pin.classList.toggle('lit8',i===j));
     field.querySelector('b').textContent=cases[i][2];
     field.querySelector('.report8 span').textContent=observations[i];
-    gis.reel.querySelector('.result8').textContent='→ '+pick.options[i+1].text;
+    gis.reel.querySelector('.result8').textContent='→ '+cases[i][3];
   });
   const criteria=['Pesquisa','Inovação','Comunicação'];
   const scores=[8,9,7];
@@ -254,45 +166,6 @@
         '<div class="row8 '+(name==='Órbita'?'lit8':'')+'"><b>'+rank+'º　'+name+'</b><strong>'+pts+' pts</strong></div>').join('')+foot('Órbita ficou a 2 pontos da primeira colocada.');
     }
   });
-  const inputs=criteria.map((name,j)=>{
-    const label=document.createElement('label');
-    label.innerHTML=name+'<output></output><input type="range" min="0" max="10" value="'+scores[j]+'" aria-label="'+name+'">';
-    $('rubric').append(label);
-    const input=label.querySelector('input');
-    input.oninput=refresh;
-    return input;
-  });
-  function refresh(){
-    const values=inputs.map(input=>{
-      input.previousElementSibling.value=input.value+' / 10';
-      return +input.value;
-    });
-    $('standings').innerHTML=ranking(values).map(({name,pts,rank})=>
-      '<div class="rank11 '+(name==='Órbita'?'lit8':'')+'">'+rank+'º '+name+'<b>'+pts+' pts</b></div>').join('');
-  }
-  refresh();
-  $('defaults').onclick=()=>{inputs.forEach((el,i)=>el.value=scores[i]);refresh()};
-  let remaining=150,interval;
-  function stop(){
-    clearInterval(interval);
-    interval=null;
-    $('start11').textContent=remaining===150?'Iniciar':remaining?'Continuar':'Repetir';
-  }
-  $('start11').onclick=()=>{
-    if(interval){stop();return}
-    if(!remaining)remaining=150;
-    $('clock').textContent=formatTime(remaining);
-    const end=performance.now()+remaining*1000;
-    $('start11').textContent='Pausar';
-    interval=setInterval(()=>{
-      remaining=Math.max(0,Math.ceil((end-performance.now())/1000));
-      $('clock').textContent=formatTime(remaining);
-      if(!remaining)stop();
-    },150);
-  };
-  $('reset11').onclick=()=>{remaining=150;stop();$('clock').textContent=formatTime(150)};
-  hub.panel.querySelector('.return8').addEventListener('click',stop);
-  choices.forEach(btn=>btn.addEventListener('click',()=>{if(hub.panel.hidden)stop()}));
   document.querySelector('.showcase').addEventListener('click',sync);
   document.addEventListener('visibilitychange',sync);
   if('IntersectionObserver' in window){
