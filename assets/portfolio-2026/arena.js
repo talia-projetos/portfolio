@@ -1,7 +1,8 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const route = $("arena-route"),
-    robot = $("arena-robot"),
+    robot = $("arena-robot");
+  let
     length = route.getTotalLength();
   const list = $("commands"),
     play = $("arena-play"),
@@ -14,7 +15,7 @@
   trail.setAttribute("stroke-dasharray", String(length));
   trail.setAttribute("stroke-dashoffset", String(length));
   route.after(trail);
-  const steps = [
+  let steps = [
     [
       "Seguir a linha",
       "Linha detectada",
@@ -40,7 +41,7 @@
       "O robô volta à linha e segue até a chegada.",
     ],
   ];
-  const hints = [
+  let hints = [
     "O robô ainda está na partida. Qual comando o faz avançar pela trilha?",
     "Há algo adiante. Use o sensor de distância antes de mudar de direção.",
     "A linha está bloqueada. Que movimento evita o obstáculo?",
@@ -59,7 +60,8 @@
     last,
     active = -1,
     drag;
-  const boundaries = [288, 306, 447].map((x) => {
+  let boundaries;
+  const measure = xs => xs.map((x) => {
     let lo = 0,
       hi = length;
     for (let i = 0; i < 20; i++) {
@@ -69,7 +71,50 @@
     }
     return hi;
   });
+  const cargo = document.createElementNS("http://www.w3.org/2000/svg","rect");
+  for(const [name,v] of Object.entries({x:-7,y:-7,width:14,height:14,rx:2,fill:"#ffc754",stroke:"#142b38"})) cargo.setAttribute(name,v);
+  robot.append(cargo);
+  const parcel = cargo.cloneNode();
+  $("markers").append(parcel);
+  const missions = [
+    {steps,hints,order:[0,2,1,3],goal:"Leve o robô até a chegada sem atingir o obstáculo.",done:"O robô detectou o bloqueio, fez o desvio e reencontrou a linha."},
+    {goal:"Leia a faixa azul, reduza a velocidade até a amarela e volte ao ritmo normal.",order:[2,0,3,1],
+      steps:[["Seguir a trilha","Linha detectada"],["Ler azul","Azul"],["Reduzir ritmo","Entre faixas"],["Retomar ritmo","Amarelo"]],
+      hints:["Primeiro saia da partida.","Qual cor aparece primeiro?","O azul inicia o trecho lento.","A faixa amarela encerra a redução."],
+      done:"O robô respeitou o trecho de velocidade reduzida."},
+    {goal:"Vá até a faixa azul, colete a carga, transporte até a amarela e entregue antes de seguir para a chegada.",order:[1,3,0,2],
+      steps:[["Ir até o azul","Linha detectada"],["Coletar carga","Azul"],["Transportar","Entre faixas"],["Entregar carga","Amarelo"]],
+      hints:["Localize o ponto de coleta.","O robô chegou ao pacote. O que falta fazer?","A carga precisa chegar à outra faixa.","Deixe o pacote na faixa amarela."],
+      done:"Entrega concluída na faixa amarela. O robô voltou à trilha."}
+  ];
+  const original = route.getAttribute("d");
+  const tabs = document.querySelectorAll(".missions button");
+  let mission = 0;
+  function choose(i) {
+    mission = i;
+    $("arena-svg").setAttribute("aria-label", missions[i].goal);
+    const m = missions[i];
+    steps = m.steps.map(([a,c,d="Livre",note=a])=>[a,c,d,note]);
+    hints = m.hints;
+    order.splice(0,4,...m.order);
+    tabs.forEach((tab,j)=>tab.setAttribute("aria-pressed",String(i===j)));
+    document.querySelector(".arena-top span").textContent="ROBÓTICA / DESAFIO 0"+(i+1);
+    document.querySelector(".arena-intro").textContent=m.goal+" Ordene os comandos arrastando ou usando as setas.";
+    $("blocker").setAttribute("visibility",i?"hidden":"visible");
+    $("markers").setAttribute("visibility",i?"visible":"hidden");
+    const path=i?original.replace(/H306.*H486/,"H486"):original;
+    route.setAttribute("d",path);
+    trail.setAttribute("d",path);
+    length=route.getTotalLength();
+    trail.setAttribute("stroke-dasharray",length);
+    boundaries=measure(i?[288,298,408]:[288,306,447]);
+    render();
+    reset();
+  }
   function draw() {
+    parcel.setAttribute("visibility",mission===2 && (active<1 || active===3)?"visible":"hidden");
+    parcel.setAttribute("transform",active===3?"translate(408 110)":"translate(288 110)");
+    cargo.setAttribute("visibility",mission===2 && active>=1 && active<=2 && state!=="Revisar"?"visible":"hidden");
     const p = route.getPointAtLength(distance),
       q = route.getPointAtLength(Math.min(length, distance + 1)),
       r = route.getPointAtLength(Math.max(0, distance - 1));
@@ -231,8 +276,8 @@
       list.children[i].setAttribute("aria-describedby", "arena-note");
       readings(
         "Revise o passo " + (i + 1),
-        i === 3 ? "Fora da linha" : "Linha detectada",
-        i === 2 || i === 1 ? "Obstáculo" : "Livre",
+        mission ? steps[i][1] : i === 3 ? "Fora da linha" : "Linha detectada",
+        !mission && (i === 2 || i === 1) ? "Obstáculo" : "Livre",
         "“" + steps[order[i]][0] + "” veio antes da hora. " + hints[i],
       );
       return false;
@@ -246,7 +291,7 @@
     const next = Math.min(
       length,
       distance +
-        (dt * Number(speed.value) * length) / (active === 1 ? 49000 : 11000),
+        (dt * Number(speed.value) * length) / (active === 1 ? 49000 : mission && active === 2 ? 23500 : 11000),
     );
     const i = boundaries.filter((d) => next >= d).length;
     if (!enter(i)) {
@@ -264,7 +309,7 @@
         "Concluído",
         "Linha detectada",
         "Livre",
-        "O robô detectou o bloqueio, fez o desvio e reencontrou a linha.",
+        missions[mission].done,
       );
       return;
     }
@@ -282,6 +327,6 @@
     frame = requestAnimationFrame(tick);
   };
   $("arena-reset").onclick = reset;
-  render();
-  reset();
+  tabs.forEach((tab,i)=>tab.onclick=()=>choose(i));
+  choose(0);
 })();
