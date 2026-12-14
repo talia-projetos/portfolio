@@ -1,279 +1,49 @@
-body.portfolio-page {
-  background-color: #102e31;
+:root{--paper:#f6f1e7;--yellow:#d4a62a;--sea:#102e31}
+*{box-sizing:border-box}
+body.profile-page{margin:0;color:var(--paper);background:var(--sea);font:16px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3,h4,p{margin:0}
+.profile-page .chapter{color:#153935;background:var(--paper)}
+.loc{display:flex;align-items:center;gap:12px;font:12px/1.55 monospace;color:#c7dbcd;margin:18px 0 6px}
+.loc span{font-size:18px;color:var(--gold)}
+.contact{display:flex;gap:25px}
+.contact a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:600 14px Arial,sans-serif}
+.contact svg{color:var(--gold)}
+.contact a:hover{color:var(--gold)}
+.life{max-width:75ch}
+.profile-focus,.experience-columns,.credential-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 6%;margin-top:30px}
+.profile-focus article{border-top:1px solid #bfc7b9;padding:17px 0 0}
+.profile-focus h3{font:600 22px/1.2 Arial,sans-serif;letter-spacing:-.035em;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 0}
+.profile-focus svg{color:#974528}
+.profile-focus a:hover h3{color:#944729}
+.profile-page .profile-focus p{color:#344a42}
+.profile-page #experiencia{background:#143d37;color:#fcf6e8;--accent:#efc07e}
+.profile-page #experiencia .eyebrow{color:#f2ca8d}
+.resume-column-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #71928c;padding:0 0 12px;margin-bottom:5px}
+.resume-column-heading h3{font:600 20px/1.25 Arial,sans-serif;letter-spacing:-.025em}
+.resume-column-heading span{font:13px monospace;color:#b2ccc0}
+.experience-entry{display:flex;flex-direction:column-reverse;align-items:flex-start;border-bottom:1px solid #64877b77;padding:19px 0;gap:7px}
+.experience-entry:last-child{border:0;padding-bottom:0}
+.experience-period,.credential-date{color:#f2ca8d;font:600 12px/1.4 monospace}
+.experience-body h3,.credential-list h4{font:600 clamp(18px,1.5vw,21px)/1.28 Arial,sans-serif;letter-spacing:-.022em}
+body.profile-page main .chapter .org{margin-top:4px;color:#a8d6c7;font:600 14px/1.5 Arial,sans-serif}
+body.profile-page main .chapter .experience-description{font-size:15px;line-height:1.6;color:#e0e9df;margin-top:8px;max-width:59ch}
+.credential-list{gap:0 6%;margin:0}
+.credential-list article{border-top:1px solid #c0bda9;padding:18px 0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.credential-date{color:#864525}
+body.profile-page main .credential-list .org{color:#4a665d;font-weight:500;margin-top:6px}
+#certificacoes{background:#ede4d5}
+#certificacoes h4{font-size:17px}
+@media(min-width:1000px){
+ #certificacoes .credential-list{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4%}
 }
-.wrap .hero {
-  display: grid;
-  grid-template-columns: 1.13fr 0.94fr;
-  grid-template-areas: "name portrait" "bio portrait";
-  gap: 24px 6%;
-  padding: clamp(38px, 5vw, 72px) 0;
-  align-items: center;
-}
-.identity {
-  grid-area: name;
-  align-self: end;
-}
-.hero .identity h1 {
-  font:
-    500 clamp(58px, 7.8vw, 110px)/0.92 Arial,
-    sans-serif;
-  letter-spacing: -0.075em;
-  margin: 23px 0;
-}
-.identity h1 em {
-  display: block;
-  font:
-    italic 1.06em/0.96 Georgia,
-    serif;
-  letter-spacing: -0.065em;
-}
-.identity .loc {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  font: 12px monospace;
-  color: #c7dbcd;
-  margin: 0;
-}
-.loc i {
-  height: 1px;
-  width: 46px;
-  background: #cfae68;
-}
-.hero .portrait {
-  grid-area: portrait;
-  align-self: center;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  box-shadow: 12px 12px 0 #24494a;
-}
-.hero .portrait img {
-  display: block;
-  object-fit: contain;
-  width: 100%;
-  height: auto;
-}
-.bio {
-  grid-area: bio;
-  align-self: start;
-}
-.wrap .hero .bio p {
-  max-width: 62ch;
-  font-size: 16px;
-  color: #cee0d7;
-  line-height: 1.65;
-  margin: 0 0 14px;
-}
-body.portfolio-page .hero .bio p.lead {
-  font:
-    400 clamp(19px, 1.65vw, 25px)/1.36 Arial,
-    sans-serif;
-  letter-spacing: -0.022em;
-  text-align: left;
-  color: #faf6e9;
-  text-wrap: pretty;
-}
-.hero .contact {
-  margin: 16px 0 0;
-  gap: 26px;
-}
-.contact a,
-.profile-jumps a {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  font-size: 14px;
-  padding: 0;
-}
-.contact svg,
-.profile-focus svg {
-  color: #ebc677;
-  flex: none;
-}
-.profile-jumps {
-  display: flex;
-  gap: 32px;
-  border-top: 1px solid #7da09666;
-  padding: 6px 0;
-}
-.profile-jumps a {
-  color: #c4d9d1;
-}
-.wrap a:hover,
-.profile-focus a:hover h3 {
-  color: #ffdb8b;
-}
-.wrap .section {
-  padding: clamp(36px, 5vw, 64px) 0;
-  scroll-margin-top: 8px;
-}
-.wrap .section h2 {
-  font:
-    normal clamp(36px, 4.4vw, 61px)/1.07 Georgia,
-    serif;
-  letter-spacing: -0.05em;
-  margin: 14px 0 0;
-}
-.wrap .kicker {
-  color: #edc77d;
-}
-.wrap .profile-focus {
-  gap: 4%;
-  margin-top: 30px;
-}
-.wrap .profile-focus article,
-.wrap .resume-section :is(.experience-group, .credential-column) {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
-}
-.wrap .profile-focus h3 {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 21px;
-  margin: 10px 0;
-  color: #f4f1e6;
-}
-.wrap .profile-focus a {
-  display: block;
-  text-decoration: none;
-  border-top: 1px solid #7da09688;
-  padding: 16px 0 0;
-}
-.wrap .profile-focus p {
-  font-size: 15px;
-  line-height: 1.65;
-}
-.wrap .resume-heading {
-  display: block;
-  margin-bottom: 34px;
-}
-.wrap .resume-section :is(.experience-columns, .credentials) {
-  gap: 5%;
-}
-.wrap .resume-section .resume-column-heading {
-  border-bottom: 1px solid #72948e;
-  padding-bottom: 14px;
-}
-.wrap .resume-column-heading h3 {
-  color: #c4e5d5;
-  font-size: 18px;
-}
-.wrap .resume-column-heading span {
-  font-size: 13px;
-  color: #c4e5d5;
-}
-.wrap .resume-section .experience-entry {
-  position: relative;
-  padding: 22px 0 22px 22px;
-  border: 0;
-  border-left: 1px solid #77978e66;
-  margin-left: 4px;
-}
-.experience-entry:before {
-  content: "";
-  position: absolute;
-  top: 30px;
-  left: -5px;
-  height: 8px;
-  width: 8px;
-  border-radius: 50%;
-  background: #102e31;
-  border: 1px solid #b0ccc1;
-}
-.experience-group:first-child .experience-entry:before {
-  background: #edc77d;
-  border-color: #edc77d;
-}
-.wrap .resume-section :is(.experience-period, .credential-date) {
-  font: 12px/1.45 monospace;
-  color: #ebcf98;
-}
-.wrap .resume-section .org {
-  color: #9fd4c7;
-  font-size: 14px;
-}
-.wrap .resume-section .experience-description {
-  color: #c6d6d1;
-  font-size: 15px;
-}
-.wrap .resume-section .credential-column:last-child .credential-list article {
-  padding: 16px 0;
-}
-@media (max-width: 940px) {
-  .wrap .hero {
-    grid-template-columns: 1fr 0.78fr;
-    grid-template-areas: "name portrait" "bio bio";
-    gap: 32px 24px;
-  }
-  .hero .identity {
-    align-self: center;
-  }
-  .wrap .hero .bio p {
-    max-width: none;
-  }
-  .wrap .profile-focus {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .wrap .resume-section :is(.experience-columns, .credentials) {
-    gap: 32px;
-    grid-template-columns: 1fr;
-  }
-  .wrap .resume-section .experience-entry:before {
-    top: 26px;
-  }
-}
-@media (max-width: 620px) {
-  .wrap .hero {
-    grid-template-columns: 1fr;
-    grid-template-areas: "name" "portrait" "bio";
-    gap: 26px;
-  }
-  .hero .identity h1 {
-    font-size: clamp(45px, 12.9vw, 78px);
-    margin: 16px 0;
-  }
-  .hero .identity em {
-    display: inline;
-  }
-  .hero .portrait {
-    width: calc(100% - 8px);
-    box-shadow: 8px 8px 0 #24494a;
-  }
-  .profile-jumps {
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .profile-jumps a {
-    font-size: 12px;
-  }
-  .wrap .hero .bio p {
-    font-size: 15px;
-  }
-  .wrap .resume-heading {
-    margin-bottom: 24px;
-  }
-  .wrap .resume-section .experience-entry {
-    padding-left: 18px;
-  }
-  .wrap .section h2 {
-    font-size: clamp(31px, 8.3vw, 43px);
-  }
-}
-body.portfolio-page main.wrap .resume-section .org,
-body.portfolio-page main.wrap .hero .loc {
-  text-align: left;
-}
-@media (max-width: 440px) {
-  body.portfolio-page
-    main.wrap
-    :is(.profile-focus article, .experience-entry)
-    p {
-    text-align: left;
-  }
+@media(max-width:760px){
+ .profile-focus,.experience-columns,.credential-list{grid-template-columns:1fr}
+ .experience-columns{gap:40px}
+ .profile-focus{gap:20px}
+ .loc{font-size:11px;gap:8px}
+ .contact{gap:18px}
+ .profile-focus h3{font-size:20px}
+ .credential-list article:last-child{padding-bottom:0}
 }
