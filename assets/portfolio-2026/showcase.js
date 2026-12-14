@@ -107,7 +107,7 @@
     reel.className = 'reel8';
     reel.innerHTML = `<div class="screen8">
       <div class="brand8"><img src="assets/portfolio-2026/media-${logo}.svg" alt=""><span>SIMULAÇÃO · DADOS FICTÍCIOS</span></div>
-      <div class="line8"><span>${title}</span><span class="count8"></span></div>${body}</div>
+      <div class="line8"><span>${title}</span><span class="count8"></span></div><div class="stage11">${body}</div></div>
       <div class="controls8"><button type="button"></button><button type="button">Experimentar</button></div>`;
     panel.append(reel);
     const back = document.createElement('button');
@@ -130,18 +130,44 @@
   }
   function player(view, size, delay, draw) {
     let index=0, playing=!motion.matches, timer;
+    const steps=document.createElement('div');
+    steps.className='steps11';
+    view.panel.firstElementChild.append(steps);
+    for(let n=0;n<size;n++){
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.textContent='0'+(n+1);
+      btn.setAttribute('aria-label','Mostrar etapa '+(n+1));
+      btn.onclick=()=>{seconds=150;index=n;playing=false;update();syncPlayer()};
+      steps.append(btn);
+    }
     const update = () => {
+      [...steps.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
       draw(index);
       const count = view.reel.querySelector('.count8');
       if(count) count.textContent = '0'+(index+1)+' / 0'+size;
     };
+    let seconds=150;
     const syncPlayer = () => {
       clearInterval(timer);
-      view.toggle.textContent = playing ? 'Pausar demonstração' : 'Reproduzir demonstração';
+      view.toggle.textContent = playing ? 'Pausar' : 'Reproduzir';
       view.toggle.classList.toggle('paused8',!playing);
       if(view.panel.hidden || view.panel.classList.contains('manual8') || document.hidden || !visible) return;
       if(!playing) return;
-      timer=setInterval(()=>{index=(index+1)%size;update()},delay);
+      let elapsed=0;
+      const tick=view.panel.id==='sample-hub'?200:delay;
+      timer=setInterval(()=>{
+        elapsed+=tick;
+        if(elapsed>=delay){
+          index=(index+1)%size;elapsed=0;seconds=150;update();
+        }else if(index===1 && elapsed%1000===0){
+          const clock=view.reel.querySelector('.arena11 strong');
+          if(clock && seconds>0){
+            clock.textContent=formatTime(--seconds);
+            clock.nextElementSibling.style.width=(seconds/150*100)+'%';
+          }
+        }
+      },tick);
     };
     view.toggle.onclick=()=>{playing=!playing;syncPlayer()};
     motion.addEventListener('change',()=>{playing=!motion.matches;syncPlayer()});
@@ -203,12 +229,70 @@
     field.querySelector('.report8 span').textContent=observations[i];
     gis.reel.querySelector('.result8').textContent='→ '+pick.options[i+1].text;
   });
-  const hub=$('hub-reel');
-  const labels=['Avaliação de projetos','Cronômetro de arena','Consolidação de resultados'];
-  player({panel:$('sample-hub'),reel:hub.parentElement,toggle:$('hub-toggle')},labels.length,2600,i=>{
-    hub.src='assets/portfolio-2026/hub-quadro-'+i+'.webp';
-    hub.alt=labels[i]+' no HUB Circuito';
+  const criteria=['Pesquisa','Inovação','Comunicação'];
+  const scores=[8,9,7];
+  const ranking=values=>[['Órbita',values.reduce((a,b)=>a+b,0)],['Lume',26],['Vetor',21]]
+    .sort((a,b)=>b[1]-a[1]).map(([name,pts],i,all)=>({name,pts,rank:1+all.findIndex(x=>x[1]===pts)}));
+  const formatTime=t=>[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':');
+  const hub=createReel('hub','05','Torneio de robótica','<div class="round11"></div>');
+  const round=hub.reel.querySelector('.round11');
+  const phases=['Avaliação do projeto','Tempo de arena','Classificação do projeto'];
+  player(hub,3,4800,i=>{
+    hub.reel.querySelector('.line8 span').textContent=phases[i];
+    const summary=(a,b)=>'<div class="sum8"><b>'+a+'</b><span>'+b+'</span></div>';
+    const foot=t=>'<div class="foot8">'+t+'</div>';
+    if(i===0){
+      round.innerHTML=summary('Equipe Órbita','24 / 30 pts')+criteria.map((name,j)=>
+        '<div class="row8"><b>'+name+'</b><div aria-hidden="true" class="points11">'+
+        Array.from({length:10},(_,k)=>'<i class="'+(k<scores[j]?'on':'')+'"></i>').join('')+
+        '</div><strong>'+scores[j]+' / 10</strong></div>').join('')+foot('Três critérios de até 10 pontos cada.');
+    }else if(i===1){
+      round.innerHTML=summary('Equipe Órbita','Rodada 01')+
+        '<div class="arena11"><span>ARENA 01</span><strong>02:30</strong><i></i></div>'+foot('Treino · O tempo de arena não altera a nota do projeto.');
+    }else{
+      round.innerHTML=summary('Resultado','3 equipes')+ranking(scores).map(({name,pts,rank})=>
+        '<div class="row8 '+(name==='Órbita'?'lit8':'')+'"><b>'+rank+'º　'+name+'</b><strong>'+pts+' pts</strong></div>').join('')+foot('Órbita ficou a 2 pontos da primeira colocada.');
+    }
   });
+  const inputs=criteria.map((name,j)=>{
+    const label=document.createElement('label');
+    label.innerHTML=name+'<output></output><input type="range" min="0" max="10" value="'+scores[j]+'" aria-label="'+name+'">';
+    $('rubric').append(label);
+    const input=label.querySelector('input');
+    input.oninput=refresh;
+    return input;
+  });
+  function refresh(){
+    const values=inputs.map(input=>{
+      input.previousElementSibling.value=input.value+' / 10';
+      return +input.value;
+    });
+    $('standings').innerHTML=ranking(values).map(({name,pts,rank})=>
+      '<div class="rank11 '+(name==='Órbita'?'lit8':'')+'">'+rank+'º '+name+'<b>'+pts+' pts</b></div>').join('');
+  }
+  refresh();
+  $('defaults').onclick=()=>{inputs.forEach((el,i)=>el.value=scores[i]);refresh()};
+  let remaining=150,interval;
+  function stop(){
+    clearInterval(interval);
+    interval=null;
+    $('start11').textContent=remaining===150?'Iniciar':remaining?'Continuar':'Repetir';
+  }
+  $('start11').onclick=()=>{
+    if(interval){stop();return}
+    if(!remaining)remaining=150;
+    $('clock').textContent=formatTime(remaining);
+    const end=performance.now()+remaining*1000;
+    $('start11').textContent='Pausar';
+    interval=setInterval(()=>{
+      remaining=Math.max(0,Math.ceil((end-performance.now())/1000));
+      $('clock').textContent=formatTime(remaining);
+      if(!remaining)stop();
+    },150);
+  };
+  $('reset11').onclick=()=>{remaining=150;stop();$('clock').textContent=formatTime(150)};
+  hub.panel.querySelector('.return8').addEventListener('click',stop);
+  choices.forEach(btn=>btn.addEventListener('click',()=>{if(hub.panel.hidden)stop()}));
   document.querySelector('.showcase').addEventListener('click',sync);
   document.addEventListener('visibilitychange',sync);
   if('IntersectionObserver' in window){
