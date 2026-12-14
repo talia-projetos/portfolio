@@ -1,0 +1,35 @@
+.sf-board{background:#102f31;color:#f8f2de;border-radius:8px;overflow:hidden}
+.sf-meta,.sf-ticks{display:flex;justify-content:space-between;font:12px/1.4 monospace;letter-spacing:.04em;text-transform:uppercase}
+.sf-meta{padding:15px 2.5%;color:#d6e5cf}
+#sao-francisco [hidden]{display:none}
+.sf-map{position:relative;aspect-ratio:11/6;margin:0;isolation:isolate}
+.sf-map img{position:absolute;inset:0;width:100%;height:100%}
+.sf-map[data-view="2"] img:first-child{filter:grayscale(1);opacity:.47}
+.sf-map span{position:absolute;background:#0b292be8;color:white;font:500 clamp(10px,1.2vw,15px)/1.25 Arial,sans-serif;padding:5px 8px;border-radius:2px}
+.sf-pe{left:29%;top:8%}.sf-ba{left:48%;bottom:16%}.sf-n{top:5%;right:3%}
+.sf-map .sf-km{left:4%;bottom:7%;text-align:center;width:9.09091%;box-sizing:border-box;padding:3px 0;font:clamp(9px,1vw,13px) monospace;white-space:nowrap;border-bottom:2px solid}
+.sf-views{display:grid;grid-template-columns:repeat(3,1fr)}
+.sf-views button{cursor:pointer;background:transparent;border:none;border-bottom:1px solid #ffffff38;color:#bdd5c9;font:12px monospace;padding:17px 0}
+.sf-views span{font:600 15px Arial,sans-serif;margin-left:8px}
+.sf-views button:is(:hover,[aria-pressed=true]){color:#103735;background:#badbc6}
+.sf-views button:focus-visible{outline:3px solid #f5b24a;outline-offset:-4px}
+#sao-francisco .sf-text p{color:#f4efdf;margin:0;padding:18px 3%;font:16px/1.55 Arial,sans-serif;text-align:left}
+.sf-tune,.sf-reading{display:grid;grid-template-columns:2fr 3fr;gap:5%;align-items:center}
+.sf-tune{padding:0 3% 24px;font:14px Arial,sans-serif}
+.sf-tune input{display:block;width:100%;margin:4px 0;accent-color:#55e5e6;cursor:pointer;height:30px}
+.sf-tune output{font:clamp(20px,2.4vw,32px) Georgia,serif;color:#89ecdf;text-align:right}
+.sf-reading{padding:28px 0;color:#143934}
+#sao-francisco .sf-reading h3{font:normal clamp(30px,3vw,46px)/1.08 Georgia,serif;margin:0;letter-spacing:-.04em}
+#sao-francisco :is(.sf-reading,.foz-method) p{font:16px/1.6 Arial,sans-serif;margin:10px 0;color:#24413e}
+@media(max-width:680px){
+.sf-meta{font-size:10px;padding:12px 3%}
+.sf-map span{padding:3px 5px}
+.sf-map .sf-km{padding:2px 0;font-size:8px}
+.sf-tune,.sf-reading{grid-template-columns:1fr;gap:12px}
+.sf-tune output{text-align:left}
+.sf-views button{padding:11px 0;font-size:10px}
+.sf-views span{display:block;margin:4px 0 0;font-size:clamp(11px,3vw,14px)}
+#sao-francisco .sf-text p,.sf-tune{padding:15px}
+#sao-francisco .sf-text p{font-size:14px;min-height:88px}
+.sf-tune{padding-top:0}
+}
