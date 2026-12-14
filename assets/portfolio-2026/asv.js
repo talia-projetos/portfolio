@@ -7,10 +7,14 @@
     box = $("map-canvas");
   const P = {
     property: [
-      [195, 115],
-      [820, 115],
-      [873, 540],
-      [236, 579],
+      [166, 173], [316, 136], [398, 158], [423, 110],
+      [567, 80], [612, 128], [696, 104], [699, 155],
+      [855, 174], [870, 292], [833, 307], [847, 448],
+      [822, 456], [801, 454], [779, 461], [748, 476],
+      [703, 492], [651, 529], [597, 557], [555, 569],
+      [510, 573], [464, 569], [404, 554], [356, 541],
+      [312, 535], [278, 536], [230, 546], [212, 415],
+      [180, 423], [202, 294], [160, 276],
     ],
     asv: [
       [300, 192],
@@ -115,6 +119,18 @@
       }
     });
     $("layer-" + k).append(p);
+    if (k === "property") {
+      // Marcos ilustrativos apenas nas mudanças de direção das divisas secas.
+      for (const i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 26, 27, 28, 29, 30]) {
+        const pin = document.createElementNS(ns, "circle");
+        const [cx, cy] = poly[i];
+        for (const [name, value] of Object.entries({
+          cx, cy, r: 4, fill: "#163b35", stroke: f[5], "stroke-width": 2,
+          "pointer-events": "none", "aria-hidden": "true",
+        })) pin.setAttribute(name, value);
+        $("layer-property").append(pin);
+      }
+    }
     if (k === "outside") {
       const hatch = p.cloneNode();
       ["tabindex", "role", "aria-label", "data-feature"].forEach((a) =>
@@ -202,7 +218,7 @@
         "Imóvel",
         area(P.property),
         "Limite cadastral",
-        "Referência territorial da simulação.",
+        "O limite acompanha a estrada a noroeste e a curva do curso d’água ao sul.",
         "#faf7dc",
         "#fffbe1",
         0.05,
