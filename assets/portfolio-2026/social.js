@@ -38,3 +38,19 @@
     },{passive:true});
   }
 })();
+
+(() => {
+  const map = document.querySelector('.fll-locator');
+  if (!map) return;
+  const places = map.querySelectorAll('[data-uf]');
+  for (const place of places) {
+    place.onclick = () => {
+      const active = place.getAttribute('aria-pressed') !== 'true';
+      for (const item of places)
+        item.setAttribute('aria-pressed', String(active && item === place));
+      for (const feature of map.querySelectorAll('[data-area],[data-dot]'))
+        feature.classList.toggle('selected', active &&
+          (feature.dataset.area || feature.dataset.dot) === place.dataset.uf);
+    };
+  }
+})();

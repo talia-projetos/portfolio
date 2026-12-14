@@ -98,3 +98,23 @@ body.portfolio-page main .social-hero p{font-size:clamp(16px,1.4vw,20px);line-he
  .pager:not([hidden]){position:static;justify-content:space-between}
  .pager button{width:46px}
 }
+
+/* Participação nos regionais da FLL */
+.fll-map{border-top:1px solid #c4b7a0;margin-top:22px;padding-top:18px}
+.fll-locator{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,41%);gap:16px;align-items:center;margin:10px 0}
+.fll-locator svg{width:100%;fill:#c4cdba;stroke:#eee3d3;stroke-width:1.25;stroke-linejoin:round}
+.fll-locator [data-area]{fill:#226353}
+.fll-locator circle{fill:#ffc968;stroke:#154438;stroke-width:1}
+.fll-locator .selected{fill:#a34a28}
+.fll-locator circle.selected{fill:#ffc968;stroke:#a34a28;stroke-width:3;r:6px}
+.uf-list{display:grid}
+.uf-list button{display:flex;align-items:center;text-align:left;color:#153935;background:none;font-size:13px;border:0;border-bottom:1px solid #bdad935e;gap:9px;padding:5px;min-height:34px}
+.uf-list button small{font:600 11px monospace;color:#874528}
+.uf-list button:hover{background:#ded7c3}
+.uf-list button[aria-pressed=true]{background:#143d37;color:#fff9e7}
+.uf-list button[aria-pressed=true] small{color:#f3cb88}
+.fll-credit{font-size:11px;color:#4f5748}
+.obr-story{min-width:0}
+.obr-story .folio{margin-top:22px}
+@media(max-width:940px){.fll-locator{max-width:560px}.uf-list button{min-height:44px}.obr-story .folio{margin-inline:auto}}
+@media(max-width:530px){.fll-locator{grid-template-columns:1fr;gap:4px}.fll-locator svg{max-width:220px;justify-self:center}.uf-list{grid-template-columns:1fr 1fr;gap:0 6px}.uf-list button{font-size:12px;padding:4px;gap:5px}}
