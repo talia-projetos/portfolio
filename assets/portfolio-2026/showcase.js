@@ -101,7 +101,7 @@
   const labels = ['Avaliação de projetos', 'Cronômetro de arena', 'Consolidação de resultados'];
   const frames = labels.map((_, i) => {
     const frame = new Image();
-    frame.src = 'assets/portfolio-2026/hub-quadro-' + i + '.webp';
+    frame.dataset.file = 'assets/portfolio-2026/hub-quadro-' + i + '.webp';
     return frame;
   });
   let index = 0, timer;
@@ -109,7 +109,9 @@
   function sync() {
     clearInterval(timer);
     toggle.textContent = playing ? 'Pausar demonstração' : 'Reproduzir demonstração';
-    if (!playing || document.hidden || $('sample-hub').hidden) return;
+    if (document.hidden || $('sample-hub').hidden) return;
+    for (const frame of frames) if (!frame.src) frame.src=frame.dataset.file;
+    if (!playing) return;
     timer = setInterval(() => {
       index = (index + 1) % frames.length;
       reel.src = frames[index].src;

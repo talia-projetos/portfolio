@@ -49,3 +49,14 @@ a.contact-link:focus-visible,#contact-sheet :focus-visible{outline:2px solid cur
   :is(.contact-link,.mail-topics a,.network) svg{transition:transform .18s ease-out}
   :is(.contact-link,.mail-topics a,.network):is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
 }
+.jump6{position:fixed;top:8px;left:8px;transform:translateY(-160%);z-index:10002;background:#fff5db;color:#153935!important;padding:14px;font:600 16px Arial;text-decoration:underline}
+.jump6:focus{transform:none}
+body :is(a,button,input,select,summary,[tabindex="0"]):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #16655a}
+main#conteudo:focus{outline:none}
+#contact-sheet .mail-row a[download]{font-weight:600;color:#195e54}
+#contact-sheet .mail-topics a{min-height:49px}
+#contact-sheet .contact-inner{border-top-color:#207779}
+#contact-sheet .mail-topics a:hover{background:#dce8dc}
+#contact-sheet .mail-row{flex-wrap:wrap}
+.portfolio-page .portfolio-back,.portfolio-page .portfolio-tabs a{min-height:44px}
+@media(prefers-reduced-motion:reduce){html:focus-within,html{scroll-behavior:auto!important}}

@@ -16,10 +16,10 @@
         </button>
       </div>
       <h2 id="contact-title">Vamos conversar<span>?</span></h2>
-      <p>Escolha o assunto do e-mail.</p>
+      <p>Escolha um assunto para abrir seu aplicativo de e-mail.</p>
       <div class="mail-topics"></div>
       <div class="mail-row"><a class="direct-mail"></a><button type="button" class="copy-mail" aria-label="Copiar e-mail">Copiar</button></div>
-      <div class="mail-row"><a class="network" href="https://www.linkedin.com/in/talia-oliveira" rel="noopener noreferrer" target="_blank">LinkedIn ${arrow}</a><span role="status"></span></div>
+      <div class="mail-row"><a href="assets/portfolio-2026/talia-oliveira-cv.pdf" download>Currículo em PDF ↓</a></div><div class="mail-row"><a class="network" href="https://www.linkedin.com/in/talia-oliveira" rel="noopener noreferrer" target="_blank">LinkedIn ${arrow}</a><span role="status"></span></div>
     </div>`;
   document.body.append(dialog);
   const email = dialog.querySelector('.direct-mail');
@@ -27,7 +27,7 @@
   const copy = dialog.querySelector('.copy-mail');
   email.textContent = address;
   email.href = 'mailto:' + address;
-  for (const subject of ['Oportunidade profissional', 'Consultoria ambiental', 'Parceria ou projeto']) {
+  for (const subject of ['Oportunidade profissional', 'Consultoria ambiental', 'Educação e robótica', 'Parceria ou projeto']) {
     const topic = document.createElement('a');
     topic.href = email.href + '?subject=' + encodeURIComponent(subject);
     topic.textContent = subject;
