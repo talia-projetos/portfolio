@@ -97,29 +97,122 @@
     input.onchange = () => $(input.getAttribute('aria-controls')).style.display = input.checked ? '' : 'none';
     input.onchange();
   }
-  const reel = $('hub-reel'), toggle = $('hub-toggle');
-  const labels = ['Avaliação de projetos', 'Cronômetro de arena', 'Consolidação de resultados'];
-  const frames = labels.map((_, i) => {
-    const frame = new Image();
-    frame.dataset.file = 'assets/portfolio-2026/hub-quadro-' + i + '.webp';
-    return frame;
-  });
-  let index = 0, timer;
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function sync() {
-    clearInterval(timer);
-    toggle.textContent = playing ? 'Pausar demonstração' : 'Reproduzir demonstração';
-    if (document.hidden || $('sample-hub').hidden) return;
-    for (const frame of frames) if (!frame.src) frame.src=frame.dataset.file;
-    if (!playing) return;
-    timer = setInterval(() => {
-      index = (index + 1) % frames.length;
-      reel.src = frames[index].src;
-      reel.alt = labels[index] + ' no HUB Circuito';
-    }, 2600);
+  // Os quadros automáticos são independentes da edição manual.
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const players = [];
+  let visible = false;
+  function createReel(key, logo, title, body) {
+    const panel = $('sample-' + key);
+    const reel = document.createElement('div');
+    reel.className = 'reel8';
+    reel.innerHTML = `<div class="screen8">
+      <div class="brand8"><img src="assets/portfolio-2026/media-${logo}.svg" alt=""><span>SIMULAÇÃO · DADOS FICTÍCIOS</span></div>
+      <div class="line8"><span>${title}</span><span class="count8"></span></div>${body}</div>
+      <div class="controls8"><button type="button"></button><button type="button">Experimentar</button></div>`;
+    panel.append(reel);
+    const back = document.createElement('button');
+    back.className = 'return8';
+    back.type = 'button';
+    back.textContent = '← Voltar à demonstração';
+    panel.querySelector('div').after(back);
+    const [toggle, manual] = reel.querySelectorAll('button');
+    manual.onclick = () => {
+      panel.classList.add('manual8');
+      sync();
+      back.focus();
+    };
+    back.onclick = () => {
+      panel.classList.remove('manual8');
+      sync();
+      manual.focus();
+    };
+    return {panel, toggle, reel};
   }
-  toggle.onclick = () => { playing = !playing; sync(); };
-  document.querySelector('.showcase').addEventListener('click', sync);
-  document.addEventListener('visibilitychange', sync);
+  function player(view, size, delay, draw) {
+    let index=0, playing=!motion.matches, timer;
+    const update = () => {
+      draw(index);
+      const count = view.reel.querySelector('.count8');
+      if(count) count.textContent = '0'+(index+1)+' / 0'+size;
+    };
+    const syncPlayer = () => {
+      clearInterval(timer);
+      view.toggle.textContent = playing ? 'Pausar demonstração' : 'Reproduzir demonstração';
+      view.toggle.classList.toggle('paused8',!playing);
+      if(view.panel.hidden || view.panel.classList.contains('manual8') || document.hidden || !visible) return;
+      if(!playing) return;
+      timer=setInterval(()=>{index=(index+1)%size;update()},delay);
+    };
+    view.toggle.onclick=()=>{playing=!playing;syncPlayer()};
+    motion.addEventListener('change',()=>{playing=!motion.matches;syncPlayer()});
+    players.push(syncPlayer);
+    update();
+  }
+  function sync(){players.forEach(update=>update())}
+  const siga=createReel('siga','04','Viveiro · Medição mensal',`
+    <div class="siga8">
+      <div class="sum8"><b></b><span></span></div>
+      <div class="bar8" aria-hidden="true"><i></i><i></i><i></i></div>
+      ${plan.map(([name])=>'<div class="row8"><b>'+name+'</b><span></span><strong></strong></div>').join('')}
+      <div class="foot8"></div>
+    </div>`);
+  const quantities = [plan.map(row=>row[4]), [2000,50,210], [2000,100,210], plan.map(row=>row[2])];
+  const amounts = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  player(siga, quantities.length, 3300, i=>{
+    const root=siga.reel;
+    let total=0;
+    root.querySelectorAll('.row8').forEach((row,j)=>{
+      const [,unit,,price]=plan[j], qty=quantities[i][j], value=qty*price;
+      total+=value;
+      row.querySelector('span').textContent=qty.toLocaleString('pt-BR')+' '+unit+' × '+money(price);
+      row.querySelector('strong').textContent=amounts(value);
+      row.classList.toggle('lit8',j===i-1);
+      root.querySelectorAll('.bar8 i')[j].style.width=value/goal*100+'%';
+    });
+    root.querySelector('.sum8 b').textContent=percent(total/goal);
+    root.querySelector('.sum8 span').textContent=amounts(total)+' de '+amounts(goal);
+    root.querySelector('.foot8').textContent=total===goal?'Meta atingida · 3 atividades concluídas':'Faltam '+amounts(goal-total)+' para atingir a meta.';
+  });
+  const gis=createReel('gis','06','Fiscalização · Setor 01',`
+    <div class="field8"><div class="report8"><b></b><span></span></div></div>
+    <div class="result8"></div>`);
+  const field=gis.reel.querySelector('.field8');
+  const map=document.querySelector('.map6 svg').cloneNode(true);
+  map.querySelectorAll('[id]').forEach(el=>{
+    const previous=el.id;
+    el.id='auto-'+previous;
+    map.querySelectorAll('[fill="url(#'+previous+')"]').forEach(node=>node.setAttribute('fill','url(#'+el.id+')'));
+  });
+  map.setAttribute('preserveAspectRatio','none');
+  map.setAttribute('aria-hidden','true');
+  field.prepend(map);
+  const pins=cases.map(([x,y],i)=>{
+    const pin=document.createElement('span');
+    pin.className='pin8';
+    pin.style.left=x+'%';
+    pin.style.top=y+'%';
+    pin.textContent='0'+(i+1);
+    field.append(pin);
+    return pin;
+  });
+  const observations=['Vazão ausente na ficha.','Solo exposto na margem.','Limite da clareira a conferir.','Plantio compatível com a ficha.'];
+  player(gis,cases.length,3900,i=>{
+    field.classList.toggle('right8',i===1);
+    pins.forEach((pin,j)=>pin.classList.toggle('lit8',i===j));
+    field.querySelector('b').textContent=cases[i][2];
+    field.querySelector('.report8 span').textContent=observations[i];
+    gis.reel.querySelector('.result8').textContent='→ '+pick.options[i+1].text;
+  });
+  const hub=$('hub-reel');
+  const labels=['Avaliação de projetos','Cronômetro de arena','Consolidação de resultados'];
+  player({panel:$('sample-hub'),reel:hub.parentElement,toggle:$('hub-toggle')},labels.length,2600,i=>{
+    hub.src='assets/portfolio-2026/hub-quadro-'+i+'.webp';
+    hub.alt=labels[i]+' no HUB Circuito';
+  });
+  document.querySelector('.showcase').addEventListener('click',sync);
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe($('hub'));
+  }else visible=true;
   sync();
 })();
