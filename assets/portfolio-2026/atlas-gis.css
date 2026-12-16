@@ -1,0 +1,125 @@
+/* Capa e índice da seção GIS */
+#conteudo .hero {
+  --axis: 75%;
+  --diam: min(29vw, 396px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: calc(var(--diam) + 58px);
+  padding: 0;
+  background: #102b2e;
+}
+#conteudo .hero .gis-banner-image {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:68% 50%;
+  filter:saturate(.82);
+  opacity:1;
+  z-index:0;
+}
+#conteudo .hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:radial-gradient(circle at var(--axis) 50%,transparent calc(var(--diam)/2),#09272b73 calc(var(--diam)/2 + 1px)),
+    linear-gradient(90deg,#102b2e 4%,#102b2ef7 26%,#102b2ea6 46%,transparent 68%),
+    linear-gradient(0deg,#102b2e 0%,transparent 25% 78%,#102b2e 100%);
+}
+#conteudo .hero .hero-contours {display:none}
+#conteudo .hero .shell {position:static;z-index:2}
+#conteudo .hero .hero-copy {padding:clamp(42px,5vw,74px) 0;max-width:47%;position:relative}
+#conteudo .hero .kicker {font:11px/1.4 monospace;letter-spacing:.13em;color:#cfe8d9}
+#conteudo .hero h1 {
+  font:400 clamp(53px,6.45vw,94px)/.95 Georgia,serif;
+  color:#fff9ee;
+  letter-spacing:-.053em;
+  margin:22px 0 24px;
+}
+#conteudo .hero h1 strong {display:block;color:#afe4ca;font-style:italic;font-weight:400}
+#conteudo .hero .hero-copy p {font:400 clamp(15px,1.2vw,17px)/1.62 Arial,sans-serif;color:#e1ece6;max-width:46ch;text-align:left;text-wrap:pretty}
+.survey {
+  position:absolute;
+  top:50%;left:var(--axis);transform:translate(-50%,-50%);
+  width:var(--diam);aspect-ratio:1;
+  border-radius:50%;border:1px solid #f9efd6c2;
+  pointer-events:none;
+}
+.survey::before,.survey::after,.survey span::before,.survey span::after {
+  content:"";position:absolute;background:#fff0c6;height:1px;width:24px;top:50%;left:0;transform:translate(-50%,-50%);
+}
+.survey::after {left:100%}
+.survey span::before,.survey span::after{left:50%;top:0;transform:translate(-50%,-50%) rotate(90deg)}
+.survey span::after{top:100%}
+.atlas-nav {
+  display:flex;align-items:center;justify-content:space-between;
+  width:min(1160px,calc(100% - 48px));margin:0 auto;
+  border-top:1px solid #bfdac04d;
+  padding:0 clamp(20px,2.7vw,34px);
+}
+.atlas-nav a {display:flex;align-items:center;gap:.75em;color:#f6f2e8;font-size:14px;min-height:66px}
+.atlas-nav small {color:#9dddc1;font:11px monospace}
+.atlas-nav a::after {content:"↓";color:#a4c8b7;transition:transform .2s}
+.atlas-nav a:hover,.atlas-nav a:focus-visible {color:#b7f2d7}
+.atlas-nav a:hover::after {transform:translateY(3px)}
+/* Pranchas e notas de leitura */
+#conteudo .gis-modules {gap:24px}
+#conteudo .gis-modules .section {
+  border-radius:4px;box-shadow:none;border:0;scroll-margin-top:14px;
+  padding-block:clamp(32px,3.5vw,52px);
+}
+#conteudo .gis-modules .section-head {margin-bottom:28px;align-items:center}
+#conteudo .gis-modules .section .kicker {font-size:11px;color:#436450}
+#conteudo .gis-modules .section h2 {font-size:clamp(32px,3.4vw,48px);margin:12px 0 0;line-height:1.06}
+#conteudo .gis-modules .section-head>p {font-size:14px;line-height:1.55;color:#345248;text-align:left;text-wrap:pretty;border:0;padding:0}
+#conteudo .technical-pair {gap:24px}
+#conteudo .technical-pair h2 {font-size:clamp(30px,2.75vw,39px);margin-bottom:20px}
+#conteudo .technical-pair article p,#conteudo .career-row p {font-size:14px;line-height:1.55;text-align:left;color:#375549}
+#conteudo .technical-pair .gis-competencies article {background:none;padding:16px 6px 12px 0;border:none;border-top:1px solid #b7c2b4;border-radius:0}
+#conteudo .technical-pair .gis-competencies {gap:12px 22px}
+#conteudo .technical-pair .workline {padding:19px 0}
+#conteudo .technical-pair .gis-stack span {font-size:11px}
+#conteudo #trajetoria .career-row {padding-block:20px}
+@media(max-width:950px){
+  .atlas-nav {padding:0;gap:0 14px}
+  .atlas-nav a {font-size:13px;gap:6px}
+  .atlas-nav a::after {display:none}
+  #conteudo .hero .hero-copy{max-width:52%}
+  #conteudo .hero {--diam:36vw}
+  #conteudo .technical-pair {grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  #conteudo .hero {min-height:0;--axis:70%;--diam:min(56vw,270px);--photo:min(64vw,310px);display:block}
+  #conteudo .hero .shell {position:relative}
+  #conteudo .hero .hero-copy {max-width:100%;padding:32px 0 var(--photo)}
+  #conteudo .hero h1 {font-size:clamp(49px,12.8vw,72px);margin:16px 0}
+  #conteudo .hero .hero-copy p {font-size:15px;max-width:54ch}
+  #conteudo .hero .gis-banner-image {height:calc(var(--photo) + 65px);inset:auto 0 0;object-position:84% center}
+  #conteudo .hero::before {top:auto;height:calc(var(--photo) + 66px);background:linear-gradient(#102b2e 0%,#102b2e77 25%,transparent 51% 72%,#102b2e 100%)}
+  #conteudo .survey {top:auto;left:64%;bottom:calc((var(--photo) - var(--diam))/2);transform:translateX(-50%)}
+  .atlas-nav {width:calc(100% - 32px);display:grid;grid-template-columns:1fr 1fr;padding:10px 0;gap:0 12px}
+  .atlas-nav a {min-height:44px;font-size:13px}
+  .atlas-nav a:nth-child(1) {grid-column:1/-1;border-bottom:1px solid #bfdac033}
+  .atlas-nav a {gap:9px}
+
+  #conteudo .gis-modules,#conteudo .technical-pair {gap:16px}
+  #conteudo .gis-modules .section {padding-block:26px}
+  #conteudo .gis-modules .section-head {display:block;margin-bottom:20px}
+  #conteudo .gis-modules .section-head>p {margin-top:12px}
+  #conteudo .gis-modules .section .kicker {font-size:10px}
+  #conteudo .gis-modules .section h2 {font-size:clamp(29px,7.25vw,36px)}
+}
+
+#cartografia .profile-card {left:calc(8% + var(--x)*.84)}
+#cartografia .gallery-index button[aria-current="true"] {background:#b5e3ce;color:#103332}
+@media (min-width:761px) {
+  #conteudo .hero {align-items:center}
+  #conteudo .hero .shell {margin-block:auto}
+}
+@media (max-width:420px) {
+  .atlas-nav a {font-size:12px}
+  #conteudo .hero h1 {font-size:clamp(42px,12.8vw,54px)}
+}
